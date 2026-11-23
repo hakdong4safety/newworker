@@ -301,8 +301,16 @@ footer{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255
 .btn.ghost{flex:none;color:var(--steel)}
 .btn.small{min-height:44px;font-size:.85rem;padding:0 14px}
 
-.langbar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.langbar button{flex:1;min-width:70px;min-height:46px;border-radius:9px;border:1.5px solid var(--line);
+.langbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:16px}
+@media (max-width:520px){ .langbar{grid-template-columns:repeat(3,minmax(0,1fr))} }
+/* 카자흐어: 한글 글꼴에는 ә ғ қ ң ө ұ ү і 가 없어 글자마다 다른 글꼴이 섞인다. 키릴을 온전히 가진 글꼴을 앞세운다. */
+html[lang="kk"]{--sans:"Segoe UI",Roboto,"Noto Sans","SF Pro Text",-apple-system,"Helvetica Neue",Arial,sans-serif}
+html[lang="kk"] .opt{line-height:1.25;white-space:normal;word-break:normal;overflow-wrap:anywhere;padding-top:8px;padding-bottom:8px;height:auto}
+html[lang="kk"] .lead h2{word-break:normal}
+/* 사진 버튼 3개가 좁은 폰에서 글자가 잘리지 않게 — 어느 언어든 두 줄까지 허용 */
+.photoBtns .photoBtn{white-space:normal;line-height:1.2;text-align:center;padding:6px 4px;overflow-wrap:anywhere}
+@media (max-width:480px){ .photoBtns .photoBtn{font-size:.86rem} .photoBtns{gap:6px} }
+.langbar button{min-width:0;min-height:46px;white-space:nowrap;padding:0 4px;border-radius:9px;border:1.5px solid var(--line);
   background:#fff;font-size:.86rem;font-weight:700;cursor:pointer}
 .langbar button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .xlrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;
@@ -833,7 +841,7 @@ body.admmode .hbar em{display:none}
   .stepAside .lead{margin-bottom:14px}
   .stepAside .lead h2{font-size:1.65rem;line-height:1.25}
   .stepAside .lead p{font-size:.92rem}
-  .stepAside .langbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+  .stepAside .langbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
   .stepAside .langbar button{min-width:0;min-height:44px;font-size:.92rem;padding:0 8px}
   .stepAside .xlrow{padding:10px 12px;margin-bottom:12px}
   .stepAside .card{padding:16px 18px;margin-bottom:12px}
@@ -1032,6 +1040,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0
     <button type="button" data-lang="vi">Tiếng Việt</button>
     <button type="button" data-lang="zh">中文</button>
     <button type="button" data-lang="th">ไทย</button>
+      <button type="button" data-lang="kk">Қазақша</button>
   </div>
   <div class="xlrow">
     <span data-i18n="bigtext">글씨 크게 보기</span>
@@ -1063,16 +1072,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0
     <div style="font-size:.97rem;line-height:2">
       <span data-i18n="start.prep1">· 신분증 (생년월일·국적 확인)</span><br>
       <span data-i18n="start.prep2">· 기초안전보건교육 이수증</span></div>
-    <div class="note info" style="margin:12px 0 0">혈압은 <b>현장에 오시면 담당자가 측정</b>합니다. 미리 재실 필요 없습니다.</div></div>
+    <div class="note info" style="margin:12px 0 0" data-i18n="start.bpNote">혈압은 <b>현장에 오시면 담당자가 측정</b>합니다. 미리 재실 필요 없습니다.</div></div>
   <div class="note info" data-i18n="start.note">작성한 내용은 <b>현장 안전보건팀만</b> 열람하며, 준공 후 3년간 보관 후 파기합니다.</div>
   <div class="card">
     <div class="f"><label data-i18n="field.company">협력회사 <span class="req">*</span></label>
       <div class="opts coPick hidden" id="coPick"></div>
       <button type="button" class="linkbtn hidden" id="coOther" data-i18n="co.other" style="margin:2px 0 10px">목록에 없어요 · 직접 입력</button>
-      <input type="text" id="company" placeholder="회사명을 정확히 적어 주세요" autocomplete="organization" autocapitalize="off">
+      <input type="text" id="company" data-i18n-ph="ph.company" placeholder="회사명을 정확히 적어 주세요" autocomplete="organization" autocapitalize="off">
       <div class="err" data-i18n="err.company">협력회사를 골라 주세요.</div></div>
     <div class="f" style="margin-bottom:0"><label data-i18n="field.name">성명 <span class="req">*</span></label>
-      <input type="text" id="name" placeholder="예) 홍길동" autocomplete="name">
+      <input type="text" id="name" data-i18n-ph="ph.name" placeholder="예) 홍길동" autocomplete="name">
       <div class="err" data-i18n="err.name">성명을 입력해 주세요.</div></div>
   </div>
 </section>
@@ -1090,7 +1099,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0
     <div class="f"><label data-i18n="field.nation">국적 <span class="req">*</span></label>
       <div class="opts grid2 sm" data-pick="nation">
         <button class="opt" type="button" data-v="대한민국" data-i18n="opt.kr">대한민국</button><button class="opt" type="button" data-v="중국" data-i18n="opt.cn">중국</button>
-        <button class="opt" type="button" data-v="베트남" data-i18n="opt.vn">베트남</button><button class="opt" type="button" data-v="기타" data-i18n="opt.etc">기타</button></div>
+        <button class="opt" type="button" data-v="베트남" data-i18n="opt.vn">베트남</button><button class="opt" type="button" data-v="태국" data-i18n="opt.th">태국</button>
+        <button class="opt" type="button" data-v="카자흐스탄" data-i18n="opt.kz">카자흐스탄</button><button class="opt" type="button" data-v="기타" data-i18n="opt.etc">기타</button></div>
       <div class="when" id="wNation"><div class="row">
         <div class="f" style="margin:0"><label data-i18n="field.nationEtc">국적</label><input type="text" id="nationEtc" placeholder="예) 우즈베키스탄"></div>
         <div class="f" style="margin:0"><label data-i18n="field.visa">체류자격</label><input type="text" id="visa" placeholder="예) E-9"></div></div></div>
@@ -1123,17 +1133,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0
       <input type="tel" id="guardian" inputmode="numeric" placeholder="010-0000-0000">
       <div class="err" data-i18n="err.guardian">비상 연락처를 입력해 주세요.</div></div>
     <div class="f" style="margin-bottom:0"><label data-i18n="field.address">주소 <span class="req">*</span></label>
-      <input type="text" id="address" placeholder="예) 광주광역시 동구 학동 123-4" autocomplete="street-address">
+      <input type="text" id="address" data-i18n-ph="ph.address" placeholder="예) 광주광역시 동구 학동 123-4" autocomplete="street-address">
       <div class="err" data-i18n="err.address">주소를 입력해 주세요.</div></div>
   </div>
   <div class="card"><h3 data-i18n="card.job">담당 업무</h3>
     <div class="f"><label data-i18n="field.trade">공종 <span class="req">*</span></label>
       <select id="trade"><option value="" data-i18n="opt.select">선택하세요</option>
-        <option>철근</option><option>형틀목공</option><option>콘크리트타설</option><option>철골</option>
-        <option>비계·가설</option><option>미장·방수</option><option>조적</option><option>타일·석공</option>
-        <option>도장</option><option>전기</option><option>기계설비</option><option>소방</option>
-        <option>창호·유리</option><option>토공·굴착</option><option>건설기계 운전</option>
-        <option>신호수</option><option>해체</option><option>보통인부</option><option>기타</option></select>
+        <option value="철근" data-i18n="trade.0">철근</option><option value="형틀목공" data-i18n="trade.1">형틀목공</option><option value="콘크리트타설" data-i18n="trade.2">콘크리트타설</option><option value="철골" data-i18n="trade.3">철골</option>
+        <option value="비계·가설" data-i18n="trade.4">비계·가설</option><option value="미장·방수" data-i18n="trade.5">미장·방수</option><option value="조적" data-i18n="trade.6">조적</option><option value="타일·석공" data-i18n="trade.7">타일·석공</option>
+        <option value="도장" data-i18n="trade.8">도장</option><option value="전기" data-i18n="trade.9">전기</option><option value="기계설비" data-i18n="trade.10">기계설비</option><option value="소방" data-i18n="trade.11">소방</option>
+        <option value="창호·유리" data-i18n="trade.12">창호·유리</option><option value="토공·굴착" data-i18n="trade.13">토공·굴착</option><option value="건설기계 운전" data-i18n="trade.14">건설기계 운전</option>
+        <option value="신호수" data-i18n="trade.15">신호수</option><option value="해체" data-i18n="trade.16">해체</option><option value="보통인부" data-i18n="trade.17">보통인부</option><option value="기타" data-i18n="trade.18">기타</option></select>
       <div class="when" id="wTradeEtc"><div class="f" style="margin:0"><label data-i18n="field.tradeEtc">공종 직접입력</label>
         <input type="text" id="tradeEtc" placeholder="예) 용접"></div></div>
       <div class="err" data-i18n="err.trade">공종을 선택해 주세요.</div></div>
@@ -1170,8 +1180,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0
       <div class="when" id="wEduN"><div class="note warn" style="margin:0" data-i18n="note.eduX">미이수자는 <b>현장 출입이 제한</b>됩니다. 안전관리자에게 알려 주세요.</div></div>
       <div class="err" data-i18n="err.eduDone">이수 여부를 선택해 주세요.</div></div></div>
   <div class="card"><h3 data-i18n="card.prevSite">직전 근무지</h3>
-    <div class="f"><label data-i18n="field.prevSite">사업장명</label><input type="text" id="prevSite" placeholder="없으면 비워 두세요"></div>
-    <div class="f"><label data-i18n="field.prevWork">담당 작업</label><input type="text" id="prevWork" placeholder="예) 철근 조립"></div>
+    <div class="f"><label data-i18n="field.prevSite">사업장명</label><input type="text" id="prevSite" data-i18n-ph="ph.prevSite" placeholder="없으면 비워 두세요"></div>
+    <div class="f"><label data-i18n="field.prevWork">담당 작업</label><input type="text" id="prevWork" data-i18n-ph="ph.prevWork" placeholder="예) 철근 조립"></div>
     <div class="f"><label data-i18n="field.prevDays">근무 기간</label><div class="row">
       <div class="unit"><input type="number" id="prevY" inputmode="numeric" min="0" placeholder="0"><b data-i18n="unit.year">년</b></div>
       <div class="unit"><input type="number" id="prevM" inputmode="numeric" min="0" max="11" placeholder="0"><b data-i18n="unit.month">개월</b></div>
@@ -1222,7 +1232,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0
       <div class="err" data-i18n="err.checkup">최소 1개를 선택해 주세요.</div></div>
     <div class="f"><label data-i18n="field.fitGeneral">일반건강진단 판정</label>
       <div class="opts sm" data-pick="fitGeneral">
-        <button class="opt" type="button" data-v="정상A">정상A</button><button class="opt" type="button" data-v="정상B(경계)">정상B(경계)</button>
+        <button class="opt" type="button" data-v="정상A" data-i18n="opt.fit1">정상A</button><button class="opt" type="button" data-v="정상B(경계)" data-i18n="opt.fit2">정상B(경계)</button>
         <button class="opt" type="button" data-v="일반질환의심" data-i18n="opt.fit3">일반질환의심</button>
         <button class="opt" type="button" data-v="고혈압·당뇨병 질환 의심" data-i18n="opt.fit4">고혈압·당뇨 의심</button>
         <button class="opt" type="button" data-v="유질환자" data-i18n="opt.fit5">유질환자</button></div></div>
@@ -1364,21 +1374,21 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);box-shadow:0 0 0
       보유·이용 기간은 <b>현장 준공 종료 후 3년</b>입니다. 거부할 권리가 있으나, 거부 시 본인확인·건강정보 확인 불가로 채용 및 관련 업무에 불이익이 발생할 수 있습니다.</p>
     <details class="consent"><summary data-i18n="consent.personal">개인정보</summary>
       <div class="body">
-        <dt>수집·이용 목적</dt><dd>근로자 관리·자격확인, 비상연락망 관리, 교육이수 확인, 개인위치정보를 통한 안전감시</dd>
-        <dt>필수항목</dt><dd>협력회사명, 성명, 나이, 사진, 공종, 경력, 주소, 연락처(본인·가족), 산재이력, 사고이력, 기초안전교육 이수여부, 자격 증빙, 실시간 위치</dd>
-        <dt>선택항목</dt><dd>없음</dd></div>
+        <dt data-i18n="cd.purpose">수집·이용 목적</dt><dd data-i18n="cd.p1">근로자 관리·자격확인, 비상연락망 관리, 교육이수 확인, 개인위치정보를 통한 안전감시</dd>
+        <dt data-i18n="cd.required">필수항목</dt><dd data-i18n="cd.r1">협력회사명, 성명, 나이, 사진, 공종, 경력, 주소, 연락처(본인·가족), 산재이력, 사고이력, 기초안전교육 이수여부, 자격 증빙, 실시간 위치</dd>
+        <dt data-i18n="cd.optional">선택항목</dt><dd data-i18n="cd.none">없음</dd></div>
       <div class="pick"><div class="opts grid2 sm" data-pick="cPersonal">
         <button class="opt pos" type="button" data-v="동의함" data-i18n="opt.agree">동의함</button><button class="opt neg" type="button" data-v="동의안함" data-i18n="opt.disagree">동의안함</button></div></div></details>
     <details class="consent"><summary data-i18n="consent.unique">고유식별정보</summary>
-      <div class="body"><dt>수집·이용 목적</dt><dd>근로자 관리, 자격확인</dd>
-        <dt>필수항목</dt><dd>주민등록번호 또는 외국인등록번호, 운전면허번호</dd>
-        <dt>선택항목</dt><dd>없음</dd></div>
+      <div class="body"><dt data-i18n="cd.purpose">수집·이용 목적</dt><dd data-i18n="cd.p2">근로자 관리, 자격확인</dd>
+        <dt data-i18n="cd.required">필수항목</dt><dd data-i18n="cd.r2">주민등록번호 또는 외국인등록번호, 운전면허번호</dd>
+        <dt data-i18n="cd.optional">선택항목</dt><dd data-i18n="cd.none">없음</dd></div>
       <div class="pick"><div class="opts grid2 sm" data-pick="cUnique">
         <button class="opt pos" type="button" data-v="동의함" data-i18n="opt.agree">동의함</button><button class="opt neg" type="button" data-v="동의안함" data-i18n="opt.disagree">동의안함</button></div></div></details>
     <details class="consent"><summary data-i18n="consent.sensitive">민감정보</summary>
-      <div class="body"><dt>수집·이용 목적</dt><dd>질병자의 근로 금지·제한 등 관리</dd>
-        <dt>필수항목</dt><dd>건강정보(혈액형, 개인지병, 과거병력, 수술이력, 약물복용, 신체증상, 생활습관), 건강진단결과, 각종 설문지, 건강상담내역, 건강프로그램 자료, 게이트 출입 정보(안면·홍채·손혈관)</dd>
-        <dt>선택항목</dt><dd>없음</dd></div>
+      <div class="body"><dt data-i18n="cd.purpose">수집·이용 목적</dt><dd data-i18n="cd.p3">질병자의 근로 금지·제한 등 관리</dd>
+        <dt data-i18n="cd.required">필수항목</dt><dd data-i18n="cd.r3">건강정보(혈액형, 개인지병, 과거병력, 수술이력, 약물복용, 신체증상, 생활습관), 건강진단결과, 각종 설문지, 건강상담내역, 건강프로그램 자료, 게이트 출입 정보(안면·홍채·손혈관)</dd>
+        <dt data-i18n="cd.optional">선택항목</dt><dd data-i18n="cd.none">없음</dd></div>
       <div class="pick"><div class="opts grid2 sm" data-pick="cSensitive">
         <button class="opt pos" type="button" data-v="동의함" data-i18n="opt.agree">동의함</button><button class="opt neg" type="button" data-v="동의안함" data-i18n="opt.disagree">동의안함</button></div></div></details>
     <div class="err" data-i18n="err.consent">3개 항목 모두 선택해 주세요.</div></div>
@@ -1861,14 +1871,43 @@ let FM = DEFAULT_FIELD_MAP;
    아래 6개 값을 채우세요. 값을 채우지 않으면 지금처럼 이 브라우저
    (이 기기)에만 저장됩니다. 설정 방법은 "Firebase_설정_가이드.md" 참고.
    ══════════════════════════════════════════════════════════════ */
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyAPBK7IjPPl01N-0pN5ZTCiN05ecH_d2gw",
-  authDomain: "newworker-5bbef.firebaseapp.com",
-  projectId: "newworker-5bbef",
-  storageBucket: "newworker-5bbef.firebasestorage.app",
-  messagingSenderId: "25468549460",
-  appId: "1:25468549460:web:40319941a387f45f6830c1"
+/* ══════════════════════════════════════════════════════════════
+   현장별 설정 (site.json)
+   ──────────────────────────────────────────────────────────────
+   index.html 은 모든 현장이 똑같은 파일을 쓴다. 현장마다 다른 것 —
+   현장명 · Firebase 설정 · 관리번호 접두 · 아이디 도메인 — 은 같은 폴더의
+   site.json 에서 읽는다. 파일이 없으면 아래 기본값(이 현장)으로 동작한다. ══ */
+const SITE = {
+  name: "아이파크무등산스카이포레",      // 화면·안내문·양식 하단에 쓰는 현장명
+  codePrefix: "HD4",                      // 관리번호 앞글자 (HD4-261010-003)
+  idDomain: "hdc-ipark-hd4.site",         // 아이디 로그인에 붙는 가짜 메일 도메인
+  firebase: {
+    apiKey: "AIzaSyAPBK7IjPPl01N-0pN5ZTCiN05ecH_d2gw",
+    authDomain: "newworker-5bbef.firebaseapp.com",
+    projectId: "newworker-5bbef",
+    storageBucket: "newworker-5bbef.firebasestorage.app",
+    messagingSenderId: "25468549460",
+    appId: "1:25468549460:web:40319941a387f45f6830c1"
+  }
 };
+const FIREBASE_CONFIG = SITE.firebase;   // 아래 코드는 이 이름을 쓴다 (site.json 적용 시 내용이 바뀐다)
+async function loadSiteConfig(){
+  try{
+    const res = await fetch("./site.json?v=" + Date.now(), { cache:"no-store" });
+    if(!res.ok) return false;
+    const j = await res.json();
+    if(j.name) SITE.name = String(j.name);
+    if(j.codePrefix) SITE.codePrefix = String(j.codePrefix).replace(/[^A-Za-z0-9]/g, "").toUpperCase() || SITE.codePrefix;
+    if(j.idDomain) SITE.idDomain = String(j.idDomain);
+    if(j.firebase && j.firebase.projectId){ Object.keys(FIREBASE_CONFIG).forEach(k => delete FIREBASE_CONFIG[k]); Object.assign(FIREBASE_CONFIG, j.firebase); }
+    return true;
+  }catch(e){ return false; }
+}
+function applySiteName(){
+  document.title = "신규채용자 준수사항 · " + SITE.name;
+  const b = document.querySelector(".brand span"); if(b) b.textContent = "· " + SITE.name + " 현장";
+  const l = document.querySelector(".lbSite"); if(l) l.textContent = SITE.name + " 현장";
+}
 function fbEnabled(){ return !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId); }
 let __fbApp = null, __fbDb = null, __fbLoading = null;
 /* 현장은 신호가 들쭉날쭉하다. 오프라인 보관을 켜 두면 저장 요청이 폰에 남았다가
@@ -1926,7 +1965,10 @@ function loadFirebase(){
 const I18N = {
 ko:{ "bigtext":"글씨 크게 보기",
 "start.title":"안전교육 전<br>작성해 주세요","start.sub":"약 5분 걸립니다. 다 쓰면 저장 버튼을 누르세요.",
-"resume.title":"쓰다 만 내용이 있습니다","resume.go":"이어서 쓰기","resume.new":"처음부터","resume.at":"{n}단계까지 쓰셨습니다","already.title":"이미 제출하셨습니다","already.new":"다른 사람 것 작성하기","already.at":"제출 완료 · 현장에서 담당자가 확인합니다","already.again":"다른 업체로 다시 제출 (내용 그대로)","co.other":"목록에 없어요 · 직접 입력","co.list":"목록에서 고르기","photo.cam":"📷 사진 찍기","photo.gallery":"🖼 사진첩","photo.file":"📁 파일","addphoto.title":"사진을 나중에 올릴 수 있습니다","addphoto.desc":"신분증·이수증 사진을 지금 찍어 올리면 현장에서 바로 확인됩니다.","finphoto.title":"사진이 아직 없습니다","finphoto.desc":"지금 넣어 두면 현장에서 확인이 훨씬 빠릅니다. 나중에 올려도 됩니다.","consent.blockTitle":"현장에서 근무할 수 없습니다","consent.blockWhich":"에 동의하지 않으셨습니다.","consent.blockWhy":"이 정보는 산업안전보건법에 따라 근로자 안전 관리에 반드시 필요합니다. 동의하지 않으시면 <b>현장 출입과 근무가 불가능</b>합니다.","consent.blockAsk":"동의하시겠습니까? 궁금한 점은 소속 회사 담당자에게 문의해 주세요.","consent.blockClose":"닫기","consent.blockFix":"동의로 바꾸기","field.checkupUrl":"일반건강진단 결과 조회 주소 <span class=\"hint\">선택</span>","hint.checkupUrl":"병원·검진기관에서 받은 결과 조회 링크를 붙여 넣으세요. 담당자만 확인하며, 인쇄 양식에는 들어가지 않습니다.","err.checkupUrl":"주소는 http:// 또는 https:// 로 시작해야 합니다.","field.preCheckupUrl":"배치전건강진단 결과 조회 주소 <span class=\"hint\">선택</span>","photo.sample":"예시 보기","start.prepTitle":"준비물","start.prep1":"· 신분증 (생년월일·국적 확인)","start.prep2":"· 기초안전보건교육 이수증","start.prep3":"· 혈압 측정 결과",
+"resume.title":"쓰다 만 내용이 있습니다","resume.go":"이어서 쓰기","resume.new":"처음부터","resume.at":"{n}단계까지 쓰셨습니다","already.title":"이미 제출하셨습니다","already.new":"다른 사람 것 작성하기","already.at":"제출 완료 · 현장에서 담당자가 확인합니다","already.again":"다른 업체로 다시 제출 (내용 그대로)","co.other":"목록에 없어요 · 직접 입력","co.list":"목록에서 고르기","photo.cam":"📷 사진 찍기","photo.gallery":"🖼 사진첩","photo.file":"📁 파일","addphoto.title":"사진을 나중에 올릴 수 있습니다","addphoto.desc":"신분증·이수증 사진을 지금 찍어 올리면 현장에서 바로 확인됩니다.","finphoto.title":"사진이 아직 없습니다","finphoto.desc":"지금 넣어 두면 현장에서 확인이 훨씬 빠릅니다. 나중에 올려도 됩니다.","consent.blockTitle":"현장에서 근무할 수 없습니다","consent.blockWhich":"에 동의하지 않으셨습니다.","consent.blockWhy":"이 정보는 산업안전보건법에 따라 근로자 안전 관리에 반드시 필요합니다. 동의하지 않으시면 <b>현장 출입과 근무가 불가능</b>합니다.","consent.blockAsk":"동의하시겠습니까? 궁금한 점은 소속 회사 담당자에게 문의해 주세요.","consent.blockClose":"닫기","consent.blockFix":"동의로 바꾸기","field.checkupUrl":"일반건강진단 결과 조회 주소 <span class=\"hint\">선택</span>","hint.checkupUrl":"병원·검진기관에서 받은 결과 조회 링크를 붙여 넣으세요. 담당자만 확인하며, 인쇄 양식에는 들어가지 않습니다.","err.checkupUrl":"주소는 http:// 또는 https:// 로 시작해야 합니다.","field.preCheckupUrl":"배치전건강진단 결과 조회 주소 <span class=\"hint\">선택</span>","photo.sample":"예시 보기","step.0":"시작","step.1":"인적사항","step.2":"교육·경력","step.3":"보건면담","step.4":"생활습관","step.5":"혈압 측정","step.6":"서약·동의","step.7":"보호구 수령","step.8":"최종 확인","step.9":"완료","start.bpNote":"혈압은 <b>현장에 오시면 담당자가 측정</b>합니다. 미리 재실 필요 없습니다.","ph.company":"회사명을 정확히 적어 주세요","ph.name":"예) 홍길동","ph.address":"예) 광주광역시 동구 학동 123-4","ph.prevSite":"없으면 비워 두세요","ph.prevWork":"예) 철근 조립","opt.fit1":"정상A","opt.fit2":"정상B(경계)","cd.purpose":"수집·이용 목적","cd.required":"필수항목","cd.optional":"선택항목","cd.none":"없음","cd.p1":"근로자 관리·자격확인, 비상연락망 관리, 교육이수 확인, 개인위치정보를 통한 안전감시","cd.r1":"협력회사명, 성명, 나이, 사진, 공종, 경력, 주소, 연락처(본인·가족), 산재이력, 사고이력, 기초안전교육 이수여부, 자격 증빙, 실시간 위치","cd.p2":"근로자 관리, 자격확인","cd.r2":"주민등록번호 또는 외국인등록번호, 운전면허번호","cd.p3":"질병자의 근로 금지·제한 등 관리","cd.r3":"건강정보(혈액형, 개인지병, 과거병력, 수술이력, 약물복용, 신체증상, 생활습관), 건강진단결과, 각종 설문지, 건강상담내역, 건강프로그램 자료, 게이트 출입 정보(안면·홍채·손혈관)","btn.confirm":"확인하기","btn.save":"저장","lab.id":"신분증","lab.edu":"이수증","photo.done":"✓ 올렸습니다","addphoto.uploading":"사진을 올리는 중…","addphoto.ok":"올렸습니다. 현장에서 담당자가 확인합니다.","rv.title":"요약","rv.career":"경력 {y}년 {m}개월","rv.edu":"기초안전교육","rv.bp":"혈압","rv.disease":"지병","rv.heat":"온열질환 경험","rv.consent":"동의","send.ok.t":"✓ 서버에 저장되었습니다","send.ok.d":"현장 담당자 화면에 바로 보입니다.","send.wait.t":"⏳ 전송 확인을 기다리는 중","send.wait.d":"신호가 약합니다. 적어 주신 내용은 폰에 보관되어 있고, 인터넷이 연결되면 <b style='display:inline'>자동으로 전송</b>됩니다. 이 폰에서 이 페이지를 다시 열면 상태를 확인할 수 있습니다.","send.check":"지금 확인하기","send.fail.t":"⚠ 저장이 거부되었습니다","send.fail.d":"현장 담당자에게 이 화면을 보여 주세요.","send.retry":"다시 저장하기","saving":"저장 중…","saving.slow":"아직 전송 중… 신호를 확인해 주세요","save.fail":"저장하지 못했습니다.","save.keep":"적어 주신 내용은 이 폰에 그대로 남아 있습니다. 인터넷이 되는 곳에서 다시 눌러 주세요.",
+"trade.0":"철근","trade.1":"형틀목공","trade.2":"콘크리트타설","trade.3":"철골","trade.4":"비계·가설","trade.5":"미장·방수","trade.6":"조적","trade.7":"타일·석공","trade.8":"도장","trade.9":"전기","trade.10":"기계설비","trade.11":"소방","trade.12":"창호·유리","trade.13":"토공·굴착","trade.14":"건설기계 운전","trade.15":"신호수","trade.16":"해체","trade.17":"보통인부","trade.18":"기타",
+"opt.th":"태국","opt.kz":"카자흐스탄",
+"start.prepTitle":"준비물","start.prep1":"· 신분증 (생년월일·국적 확인)","start.prep2":"· 기초안전보건교육 이수증","start.prep3":"· 혈압 측정 결과",
 "start.note":"작성한 내용은 <b>현장 안전보건팀만</b> 열람하며, 준공 후 3년간 보관 후 파기합니다.",
 "field.company":'협력회사 <span class="req">*</span>',"err.company":"협력회사명을 입력해 주세요.",
 "field.name":'성명 <span class="req">*</span>',"err.name":"성명을 입력해 주세요.",
@@ -1996,7 +2038,10 @@ ko:{ "bigtext":"글씨 크게 보기",
 
 vi:{ "bigtext":"Phóng to chữ",
 "start.title":"Điền trước khi<br>huấn luyện an toàn","start.sub":"Mất khoảng 5 phút. Điền xong hãy nhấn Lưu.",
-"resume.title":"Bạn có phần chưa viết xong","resume.go":"Viết tiếp","resume.new":"Bắt đầu lại","resume.at":"Đã viết đến bước {n}","already.title":"Bạn đã nộp rồi","already.new":"Viết cho người khác","already.at":"Đã nộp · Cán bộ sẽ kiểm tra tại công trường","already.again":"Nộp lại cho công ty khác (giữ nội dung)","co.other":"Không có trong danh sách · Tự nhập","co.list":"Chọn từ danh sách","photo.cam":"📷 Chụp ảnh","photo.gallery":"🖼 Thư viện","photo.file":"📁 Tệp","addphoto.title":"Có thể tải ảnh lên sau","addphoto.desc":"Chụp và tải ảnh giấy tờ, chứng chỉ ngay bây giờ để công trường xác nhận nhanh.","finphoto.title":"Chưa có ảnh","finphoto.desc":"Thêm ngay sẽ được xác nhận nhanh hơn tại công trường. Cũng có thể tải lên sau.","consent.blockTitle":"Không thể làm việc tại công trường","consent.blockWhich":" — bạn chưa đồng ý.","consent.blockWhy":"Thông tin này là bắt buộc theo Luật An toàn vệ sinh lao động để quản lý an toàn người lao động. Nếu không đồng ý, bạn <b>không thể vào và làm việc tại công trường</b>.","consent.blockAsk":"Bạn có đồng ý không? Nếu có thắc mắc, vui lòng hỏi người phụ trách của công ty bạn.","consent.blockClose":"Đóng","consent.blockFix":"Chuyển sang đồng ý","field.checkupUrl":"Địa chỉ tra cứu kết quả khám sức khỏe <span class=\"hint\">tùy chọn</span>","hint.checkupUrl":"Dán đường link tra cứu kết quả do bệnh viện/cơ sở khám cung cấp. Chỉ người phụ trách xem, không in vào biểu mẫu.","err.checkupUrl":"Địa chỉ phải bắt đầu bằng http:// hoặc https://.","field.preCheckupUrl":"Địa chỉ tra cứu kết quả khám trước bố trí <span class=\"hint\">tùy chọn</span>","photo.sample":"Xem mẫu","start.prepTitle":"Cần chuẩn bị","start.prep1":"· Giấy tờ tùy thân (ngày sinh, quốc tịch)","start.prep2":"· Chứng chỉ đào tạo an toàn cơ bản","start.prep3":"· Kết quả đo huyết áp",
+"resume.title":"Bạn có phần chưa viết xong","resume.go":"Viết tiếp","resume.new":"Bắt đầu lại","resume.at":"Đã viết đến bước {n}","already.title":"Bạn đã nộp rồi","already.new":"Viết cho người khác","already.at":"Đã nộp · Cán bộ sẽ kiểm tra tại công trường","already.again":"Nộp lại cho công ty khác (giữ nội dung)","co.other":"Không có trong danh sách · Tự nhập","co.list":"Chọn từ danh sách","photo.cam":"📷 Chụp ảnh","photo.gallery":"🖼 Thư viện","photo.file":"📁 Tệp","addphoto.title":"Có thể tải ảnh lên sau","addphoto.desc":"Chụp và tải ảnh giấy tờ, chứng chỉ ngay bây giờ để công trường xác nhận nhanh.","finphoto.title":"Chưa có ảnh","finphoto.desc":"Thêm ngay sẽ được xác nhận nhanh hơn tại công trường. Cũng có thể tải lên sau.","consent.blockTitle":"Không thể làm việc tại công trường","consent.blockWhich":" — bạn chưa đồng ý.","consent.blockWhy":"Thông tin này là bắt buộc theo Luật An toàn vệ sinh lao động để quản lý an toàn người lao động. Nếu không đồng ý, bạn <b>không thể vào và làm việc tại công trường</b>.","consent.blockAsk":"Bạn có đồng ý không? Nếu có thắc mắc, vui lòng hỏi người phụ trách của công ty bạn.","consent.blockClose":"Đóng","consent.blockFix":"Chuyển sang đồng ý","field.checkupUrl":"Địa chỉ tra cứu kết quả khám sức khỏe <span class=\"hint\">tùy chọn</span>","hint.checkupUrl":"Dán đường link tra cứu kết quả do bệnh viện/cơ sở khám cung cấp. Chỉ người phụ trách xem, không in vào biểu mẫu.","err.checkupUrl":"Địa chỉ phải bắt đầu bằng http:// hoặc https://.","field.preCheckupUrl":"Địa chỉ tra cứu kết quả khám trước bố trí <span class=\"hint\">tùy chọn</span>","photo.sample":"Xem mẫu","step.0":"Bắt đầu","step.1":"Thông tin cá nhân","step.2":"Đào tạo · Kinh nghiệm","step.3":"Khảo sát sức khỏe","step.4":"Thói quen sinh hoạt","step.5":"Đo huyết áp","step.6":"Cam kết · Đồng ý","step.7":"Nhận đồ bảo hộ","step.8":"Kiểm tra lần cuối","step.9":"Hoàn tất","start.bpNote":"Huyết áp sẽ được <b>người phụ trách đo khi bạn đến công trường</b>. Không cần đo trước.","ph.company":"Nhập chính xác tên công ty","ph.name":"VD) Nguyễn Văn A","ph.address":"Địa chỉ đang ở tại Hàn Quốc","ph.prevSite":"Nếu không có thì để trống","ph.prevWork":"VD) Lắp cốt thép","opt.fit1":"Bình thường A","opt.fit2":"Bình thường B (ranh giới)","cd.purpose":"Mục đích thu thập · sử dụng","cd.required":"Mục bắt buộc","cd.optional":"Mục tùy chọn","cd.none":"Không có","cd.p1":"Quản lý người lao động và xác nhận tư cách, quản lý liên lạc khẩn cấp, xác nhận hoàn thành đào tạo, giám sát an toàn qua thông tin vị trí cá nhân","cd.r1":"Tên công ty, họ tên, tuổi, ảnh, loại công việc, kinh nghiệm, địa chỉ, số liên lạc (bản thân · gia đình), tiền sử tai nạn lao động, tiền sử tai nạn, việc hoàn thành đào tạo an toàn cơ bản, giấy tờ chứng minh tư cách, vị trí theo thời gian thực","cd.p2":"Quản lý người lao động, xác nhận tư cách","cd.r2":"Số đăng ký cư dân hoặc số đăng ký người nước ngoài, số giấy phép lái xe","cd.p3":"Quản lý việc cấm · hạn chế làm việc đối với người có bệnh","cd.r3":"Thông tin sức khỏe (nhóm máu, bệnh mạn tính, tiền sử bệnh, tiền sử phẫu thuật, thuốc đang dùng, triệu chứng cơ thể, thói quen sinh hoạt), kết quả khám sức khỏe, các phiếu khảo sát, nội dung tư vấn sức khỏe, tài liệu chương trình sức khỏe, thông tin ra vào cổng (khuôn mặt · mống mắt · tĩnh mạch bàn tay)","btn.confirm":"Xác nhận","btn.save":"Lưu","lab.id":"Giấy tờ tùy thân","lab.edu":"Chứng chỉ","photo.done":"✓ Đã tải lên","addphoto.uploading":"Đang tải ảnh lên…","addphoto.ok":"Đã tải lên. Người phụ trách sẽ kiểm tra tại công trường.","rv.title":"Tóm tắt","rv.career":"kinh nghiệm {y} năm {m} tháng","rv.edu":"Đào tạo an toàn cơ bản","rv.bp":"Huyết áp","rv.disease":"Bệnh mạn tính","rv.heat":"Từng bị say nắng nóng","rv.consent":"Đồng ý","send.ok.t":"✓ Đã lưu lên máy chủ","send.ok.d":"Người phụ trách tại công trường sẽ thấy ngay.","send.wait.t":"⏳ Đang chờ xác nhận gửi","send.wait.d":"Tín hiệu yếu. Nội dung đã được lưu trên điện thoại và sẽ <b style='display:inline'>tự động gửi</b> khi có mạng. Mở lại trang này trên điện thoại này để xem trạng thái.","send.check":"Kiểm tra ngay","send.fail.t":"⚠ Lưu bị từ chối","send.fail.d":"Vui lòng cho người phụ trách tại công trường xem màn hình này.","send.retry":"Lưu lại","saving":"Đang lưu…","saving.slow":"Vẫn đang gửi… Hãy kiểm tra tín hiệu","save.fail":"Không lưu được.","save.keep":"Nội dung bạn đã nhập vẫn còn trên điện thoại này. Hãy bấm lại ở nơi có mạng.",
+"trade.0":"Cốt thép","trade.1":"Cốp pha (mộc)","trade.2":"Đổ bê tông","trade.3":"Kết cấu thép","trade.4":"Giàn giáo · công trình tạm","trade.5":"Trát · chống thấm","trade.6":"Xây gạch","trade.7":"Ốp lát · đá","trade.8":"Sơn","trade.9":"Điện","trade.10":"Thiết bị cơ khí","trade.11":"Phòng cháy chữa cháy","trade.12":"Cửa · kính","trade.13":"Đào đắp đất","trade.14":"Lái máy xây dựng","trade.15":"Người ra tín hiệu","trade.16":"Tháo dỡ","trade.17":"Lao động phổ thông","trade.18":"Khác",
+"opt.th":"Thái Lan","opt.kz":"Kazakhstan",
+"start.prepTitle":"Cần chuẩn bị","start.prep1":"· Giấy tờ tùy thân (ngày sinh, quốc tịch)","start.prep2":"· Chứng chỉ đào tạo an toàn cơ bản","start.prep3":"· Kết quả đo huyết áp",
 "start.note":"Nội dung chỉ <b>Đội an toàn công trường</b> được xem, lưu 3 năm sau khi hoàn công rồi hủy.",
 "field.company":'Công ty đối tác <span class="req">*</span>',"err.company":"Vui lòng nhập tên công ty.",
 "field.name":'Họ và tên <span class="req">*</span>',"err.name":"Vui lòng nhập họ tên.",
@@ -2066,7 +2111,10 @@ vi:{ "bigtext":"Phóng to chữ",
 
 zh:{ "bigtext":"放大字体",
 "start.title":"请在安全教育前<br>填写此表","start.sub":"大约需要5分钟。填完后请点击保存。",
-"resume.title":"有未填完的内容","resume.go":"继续填写","resume.new":"重新开始","resume.at":"已填写到第 {n} 步","already.title":"您已提交","already.new":"为他人填写","already.at":"已提交 · 现场负责人会确认","already.again":"以其他公司身份再次提交（内容不变）","co.other":"列表中没有 · 手动输入","co.list":"从列表中选择","photo.cam":"📷 拍照","photo.gallery":"🖼 相册","photo.file":"📁 文件","addphoto.title":"照片可以稍后上传","addphoto.desc":"现在拍摄并上传身份证、结业证照片，现场可立即确认。","finphoto.title":"还没有照片","finphoto.desc":"现在添加，现场确认会快很多。也可以稍后上传。","consent.blockTitle":"无法在现场工作","consent.blockWhich":"—您未同意。","consent.blockWhy":"根据《产业安全保健法》，这些信息是劳动者安全管理的必需项。若不同意，<b>将无法进入현场并工作</b>。","consent.blockAsk":"您同意吗？如有疑问，请咨询所属公司负责人。","consent.blockClose":"关闭","consent.blockFix":"改为同意","field.checkupUrl":"体检结果查询网址 <span class=\"hint\">选填</span>","hint.checkupUrl":"粘贴医院/体检机构提供的结果查询链接。仅负责人查看，不会打印到表格中。","err.checkupUrl":"网址须以 http:// 或 https:// 开头。","field.preCheckupUrl":"岗前体检结果查询网址 <span class=\"hint\">选填</span>","photo.sample":"查看示例","start.prepTitle":"准备事项","start.prep1":"· 身份证件（确认出生日期、国籍）","start.prep2":"· 基础安全保健教育结业证","start.prep3":"· 血压测量结果",
+"resume.title":"有未填完的内容","resume.go":"继续填写","resume.new":"重新开始","resume.at":"已填写到第 {n} 步","already.title":"您已提交","already.new":"为他人填写","already.at":"已提交 · 现场负责人会确认","already.again":"以其他公司身份再次提交（内容不变）","co.other":"列表中没有 · 手动输入","co.list":"从列表中选择","photo.cam":"📷 拍照","photo.gallery":"🖼 相册","photo.file":"📁 文件","addphoto.title":"照片可以稍后上传","addphoto.desc":"现在拍摄并上传身份证、结业证照片，现场可立即确认。","finphoto.title":"还没有照片","finphoto.desc":"现在添加，现场确认会快很多。也可以稍后上传。","consent.blockTitle":"无法在现场工作","consent.blockWhich":"—您未同意。","consent.blockWhy":"根据《产业安全保健法》，这些信息是劳动者安全管理的必需项。若不同意，<b>将无法进入현场并工作</b>。","consent.blockAsk":"您同意吗？如有疑问，请咨询所属公司负责人。","consent.blockClose":"关闭","consent.blockFix":"改为同意","field.checkupUrl":"体检结果查询网址 <span class=\"hint\">选填</span>","hint.checkupUrl":"粘贴医院/体检机构提供的结果查询链接。仅负责人查看，不会打印到表格中。","err.checkupUrl":"网址须以 http:// 或 https:// 开头。","field.preCheckupUrl":"岗前体检结果查询网址 <span class=\"hint\">选填</span>","photo.sample":"查看示例","step.0":"开始","step.1":"个人信息","step.2":"培训·经历","step.3":"健康问询","step.4":"生活习惯","step.5":"测量血压","step.6":"承诺·同意","step.7":"领取防护用品","step.8":"最终确认","step.9":"完成","start.bpNote":"血压将在<b>您到达现场后由负责人测量</b>，无需提前测量。","ph.company":"请准确填写公司名称","ph.name":"例）张三","ph.address":"在韩国的现住址","ph.prevSite":"没有可不填","ph.prevWork":"例）钢筋绑扎","opt.fit1":"正常A","opt.fit2":"正常B（临界）","cd.purpose":"收集·使用目的","cd.required":"必填项目","cd.optional":"选填项目","cd.none":"无","cd.p1":"劳动者管理及资格确认、紧急联络网管理、培训结业确认、通过个人位置信息进行安全监控","cd.r1":"公司名称、姓名、年龄、照片、工种、经历、住址、联系方式（本人·家属）、工伤史、事故史、基础安全培训结业情况、资格证明、实时位置","cd.p2":"劳动者管理、资格确认","cd.r2":"居民登记号或外国人登记号、驾驶证号","cd.p3":"对患病者禁止·限制作业等的管理","cd.r3":"健康信息（血型、慢性病、既往病史、手术史、用药情况、身体症状、生活习惯）、体检结果、各类问卷、健康咨询记录、健康项目资料、门禁出入信息（面部·虹膜·手部静脉）","btn.confirm":"确认","btn.save":"保存","lab.id":"身份证件","lab.edu":"结业证","photo.done":"✓ 已上传","addphoto.uploading":"正在上传照片…","addphoto.ok":"已上传。现场负责人将进行确认。","rv.title":"摘要","rv.career":"经历 {y}年{m}个月","rv.edu":"基础安全培训","rv.bp":"血压","rv.disease":"慢性病","rv.heat":"中暑经历","rv.consent":"同意","send.ok.t":"✓ 已保存到服务器","send.ok.d":"现场负责人可立即看到。","send.wait.t":"⏳ 正在等待发送确认","send.wait.d":"信号较弱。您填写的内容已保存在手机中，联网后将<b style='display:inline'>自动发送</b>。在本机重新打开此页面即可查看状态。","send.check":"立即确认","send.fail.t":"⚠ 保存被拒绝","send.fail.d":"请将此画面出示给现场负责人。","send.retry":"重新保存","saving":"正在保存…","saving.slow":"仍在发送…请检查信号","save.fail":"保存失败。","save.keep":"您填写的内容仍保留在本机。请在有网络的地方再次点击。",
+"trade.0":"钢筋","trade.1":"模板木工","trade.2":"混凝土浇筑","trade.3":"钢结构","trade.4":"脚手架·临时设施","trade.5":"抹灰·防水","trade.6":"砌筑","trade.7":"瓷砖·石材","trade.8":"涂装","trade.9":"电气","trade.10":"机械设备","trade.11":"消防","trade.12":"门窗·玻璃","trade.13":"土方·开挖","trade.14":"工程机械操作","trade.15":"信号工","trade.16":"拆除","trade.17":"普工","trade.18":"其他",
+"opt.th":"泰国","opt.kz":"哈萨克斯坦",
+"start.prepTitle":"准备事项","start.prep1":"· 身份证件（确认出生日期、国籍）","start.prep2":"· 基础安全保健教育结业证","start.prep3":"· 血压测量结果",
 "start.note":"填写内容仅供<b>现场安全保健组</b>查阅，竣工后保存3年后销毁。",
 "field.company":'合作公司 <span class="req">*</span>',"err.company":"请输入合作公司名称。",
 "field.name":'姓名 <span class="req">*</span>',"err.name":"请输入姓名。",
@@ -2136,7 +2184,10 @@ zh:{ "bigtext":"放大字体",
 
 th:{ "bigtext":"ขยายตัวอักษร",
 "start.title":"กรุณากรอกก่อน<br>อบรมความปลอดภัย","start.sub":"ใช้เวลาประมาณ 5 นาที เมื่อกรอกเสร็จให้กดบันทึก",
-"resume.title":"มีข้อมูลที่กรอกค้างไว้","resume.go":"กรอกต่อ","resume.new":"เริ่มใหม่","resume.at":"กรอกถึงขั้นตอนที่ {n}","already.title":"คุณส่งแล้ว","already.new":"กรอกให้คนอื่น","already.at":"ส่งแล้ว · เจ้าหน้าที่จะตรวจสอบที่หน่วยงาน","already.again":"ส่งใหม่ในนามบริษัทอื่น (เนื้อหาเดิม)","co.other":"ไม่มีในรายการ · พิมพ์เอง","co.list":"เลือกจากรายการ","photo.cam":"📷 ถ่ายรูป","photo.gallery":"🖼 อัลบั้ม","photo.file":"📁 ไฟล์","addphoto.title":"อัปโหลดรูปภายหลังได้","addphoto.desc":"ถ่ายและอัปโหลดรูปบัตรประชาชนและใบรับรองตอนนี้ เพื่อให้ตรวจสอบได้ทันที","finphoto.title":"ยังไม่มีรูป","finphoto.desc":"ใส่ตอนนี้จะตรวจสอบได้เร็วขึ้นที่หน่วยงาน หรือจะอัปโหลดภายหลังก็ได้","consent.blockTitle":"ไม่สามารถทำงานที่หน่วยงานได้","consent.blockWhich":" — คุณยังไม่ได้ยินยอม","consent.blockWhy":"ข้อมูลนี้จำเป็นตามกฎหมายความปลอดภัยฯ เพื่อดูแลความปลอดภัยของคนงาน หากไม่ยินยอม <b>จะเข้าและทำงานที่หน่วยงานไม่ได้</b>","consent.blockAsk":"คุณยินยอมหรือไม่? หากมีข้อสงสัยกรุณาสอบถามผู้รับผิดชอบของบริษัท","consent.blockClose":"ปิด","consent.blockFix":"เปลี่ยนเป็นยินยอม","field.checkupUrl":"ที่อยู่เว็บดูผลตรวจสุขภาพ <span class=\"hint\">ไม่บังคับ</span>","hint.checkupUrl":"วางลิงก์ดูผลตรวจที่ได้จากโรงพยาบาล/สถานตรวจ เจ้าหน้าที่เท่านั้นที่ดู และจะไม่พิมพ์ลงในแบบฟอร์ม","err.checkupUrl":"ที่อยู่ต้องขึ้นต้นด้วย http:// หรือ https://","field.preCheckupUrl":"ที่อยู่เว็บดูผลตรวจสุขภาพก่อนเข้างาน <span class=\"hint\">ไม่บังคับ</span>","photo.sample":"ดูตัวอย่าง","start.prepTitle":"สิ่งที่ต้องเตรียม","start.prep1":"· บัตรประจำตัว (วันเกิด/สัญชาติ)","start.prep2":"· ใบรับรองอบรมความปลอดภัยขั้นพื้นฐาน","start.prep3":"· ผลตรวจวัดความดันโลหิต",
+"resume.title":"มีข้อมูลที่กรอกค้างไว้","resume.go":"กรอกต่อ","resume.new":"เริ่มใหม่","resume.at":"กรอกถึงขั้นตอนที่ {n}","already.title":"คุณส่งแล้ว","already.new":"กรอกให้คนอื่น","already.at":"ส่งแล้ว · เจ้าหน้าที่จะตรวจสอบที่หน่วยงาน","already.again":"ส่งใหม่ในนามบริษัทอื่น (เนื้อหาเดิม)","co.other":"ไม่มีในรายการ · พิมพ์เอง","co.list":"เลือกจากรายการ","photo.cam":"📷 ถ่ายรูป","photo.gallery":"🖼 อัลบั้ม","photo.file":"📁 ไฟล์","addphoto.title":"อัปโหลดรูปภายหลังได้","addphoto.desc":"ถ่ายและอัปโหลดรูปบัตรประชาชนและใบรับรองตอนนี้ เพื่อให้ตรวจสอบได้ทันที","finphoto.title":"ยังไม่มีรูป","finphoto.desc":"ใส่ตอนนี้จะตรวจสอบได้เร็วขึ้นที่หน่วยงาน หรือจะอัปโหลดภายหลังก็ได้","consent.blockTitle":"ไม่สามารถทำงานที่หน่วยงานได้","consent.blockWhich":" — คุณยังไม่ได้ยินยอม","consent.blockWhy":"ข้อมูลนี้จำเป็นตามกฎหมายความปลอดภัยฯ เพื่อดูแลความปลอดภัยของคนงาน หากไม่ยินยอม <b>จะเข้าและทำงานที่หน่วยงานไม่ได้</b>","consent.blockAsk":"คุณยินยอมหรือไม่? หากมีข้อสงสัยกรุณาสอบถามผู้รับผิดชอบของบริษัท","consent.blockClose":"ปิด","consent.blockFix":"เปลี่ยนเป็นยินยอม","field.checkupUrl":"ที่อยู่เว็บดูผลตรวจสุขภาพ <span class=\"hint\">ไม่บังคับ</span>","hint.checkupUrl":"วางลิงก์ดูผลตรวจที่ได้จากโรงพยาบาล/สถานตรวจ เจ้าหน้าที่เท่านั้นที่ดู และจะไม่พิมพ์ลงในแบบฟอร์ม","err.checkupUrl":"ที่อยู่ต้องขึ้นต้นด้วย http:// หรือ https://","field.preCheckupUrl":"ที่อยู่เว็บดูผลตรวจสุขภาพก่อนเข้างาน <span class=\"hint\">ไม่บังคับ</span>","photo.sample":"ดูตัวอย่าง","step.0":"เริ่มต้น","step.1":"ข้อมูลส่วนตัว","step.2":"การอบรม · ประสบการณ์","step.3":"สอบถามสุขภาพ","step.4":"พฤติกรรมสุขภาพ","step.5":"วัดความดัน","step.6":"คำมั่น · ยินยอม","step.7":"รับอุปกรณ์ป้องกัน","step.8":"ตรวจสอบครั้งสุดท้าย","step.9":"เสร็จสิ้น","start.bpNote":"ความดันโลหิต<b>เจ้าหน้าที่จะวัดให้เมื่อคุณมาถึงหน่วยงาน</b> ไม่ต้องวัดมาก่อน","ph.company":"กรอกชื่อบริษัทให้ถูกต้อง","ph.name":"เช่น สมชาย ใจดี","ph.address":"ที่อยู่ปัจจุบันในเกาหลี","ph.prevSite":"ถ้าไม่มีให้เว้นว่าง","ph.prevWork":"เช่น ผูกเหล็ก","opt.fit1":"ปกติ A","opt.fit2":"ปกติ B (ก้ำกึ่ง)","cd.purpose":"วัตถุประสงค์ในการเก็บและใช้","cd.required":"รายการที่จำเป็น","cd.optional":"รายการที่เลือกได้","cd.none":"ไม่มี","cd.p1":"การบริหารจัดการคนงานและตรวจสอบคุณสมบัติ การจัดการรายชื่อติดต่อฉุกเฉิน การตรวจสอบการผ่านการอบรม และการเฝ้าระวังความปลอดภัยด้วยข้อมูลตำแหน่งส่วนบุคคล","cd.r1":"ชื่อบริษัท ชื่อ-นามสกุล อายุ รูปถ่าย ประเภทงาน ประสบการณ์ ที่อยู่ เบอร์ติดต่อ (ตนเอง · ครอบครัว) ประวัติอุบัติเหตุจากการทำงาน ประวัติอุบัติเหตุ การผ่านการอบรมความปลอดภัยขั้นพื้นฐาน หลักฐานคุณสมบัติ และตำแหน่งแบบเรียลไทม์","cd.p2":"การบริหารจัดการคนงาน การตรวจสอบคุณสมบัติ","cd.r2":"เลขทะเบียนราษฎร์หรือเลขทะเบียนคนต่างด้าว เลขใบขับขี่","cd.p3":"การจัดการเรื่องการห้ามหรือจำกัดการทำงานของผู้มีโรค","cd.r3":"ข้อมูลสุขภาพ (กรุ๊ปเลือด โรคประจำตัว ประวัติการเจ็บป่วย ประวัติการผ่าตัด ยาที่ใช้ อาการทางร่างกาย พฤติกรรมสุขภาพ) ผลการตรวจสุขภาพ แบบสอบถามต่าง ๆ ประวัติการปรึกษาสุขภาพ ข้อมูลโปรแกรมสุขภาพ และข้อมูลการเข้าออกประตู (ใบหน้า · ม่านตา · เส้นเลือดฝ่ามือ)","btn.confirm":"ยืนยัน","btn.save":"บันทึก","lab.id":"บัตรประจำตัว","lab.edu":"ใบรับรอง","photo.done":"✓ อัปโหลดแล้ว","addphoto.uploading":"กำลังอัปโหลดรูป…","addphoto.ok":"อัปโหลดแล้ว เจ้าหน้าที่จะตรวจสอบที่หน่วยงาน","rv.title":"สรุป","rv.career":"ประสบการณ์ {y} ปี {m} เดือน","rv.edu":"อบรมความปลอดภัยขั้นพื้นฐาน","rv.bp":"ความดัน","rv.disease":"โรคประจำตัว","rv.heat":"เคยเป็นโรคจากความร้อน","rv.consent":"การยินยอม","send.ok.t":"✓ บันทึกลงเซิร์ฟเวอร์แล้ว","send.ok.d":"เจ้าหน้าที่ที่หน่วยงานจะเห็นทันที","send.wait.t":"⏳ กำลังรอยืนยันการส่ง","send.wait.d":"สัญญาณอ่อน ข้อมูลที่กรอกถูกเก็บไว้ในโทรศัพท์แล้ว และจะ<b style='display:inline'>ส่งอัตโนมัติ</b>เมื่อเชื่อมต่ออินเทอร์เน็ต เปิดหน้านี้อีกครั้งในโทรศัพท์เครื่องนี้เพื่อดูสถานะ","send.check":"ตรวจสอบตอนนี้","send.fail.t":"⚠ การบันทึกถูกปฏิเสธ","send.fail.d":"กรุณาแสดงหน้าจอนี้ให้เจ้าหน้าที่ที่หน่วยงานดู","send.retry":"บันทึกอีกครั้ง","saving":"กำลังบันทึก…","saving.slow":"ยังส่งอยู่… กรุณาตรวจสอบสัญญาณ","save.fail":"บันทึกไม่สำเร็จ","save.keep":"ข้อมูลที่กรอกยังอยู่ในโทรศัพท์เครื่องนี้ กรุณากดอีกครั้งในที่ที่มีอินเทอร์เน็ต",
+"trade.0":"งานเหล็กเสริม","trade.1":"งานไม้แบบ","trade.2":"งานเทคอนกรีต","trade.3":"งานโครงสร้างเหล็ก","trade.4":"นั่งร้าน · งานชั่วคราว","trade.5":"งานฉาบ · กันซึม","trade.6":"งานก่ออิฐ","trade.7":"งานกระเบื้อง · หิน","trade.8":"งานทาสี","trade.9":"งานไฟฟ้า","trade.10":"งานระบบเครื่องกล","trade.11":"งานระบบดับเพลิง","trade.12":"งานประตูหน้าต่าง · กระจก","trade.13":"งานดิน · ขุดเจาะ","trade.14":"ขับเครื่องจักรก่อสร้าง","trade.15":"ผู้ให้สัญญาณ","trade.16":"งานรื้อถอน","trade.17":"กรรมกรทั่วไป","trade.18":"อื่น ๆ",
+"opt.th":"ไทย","opt.kz":"คาซัคสถาน",
+"start.prepTitle":"สิ่งที่ต้องเตรียม","start.prep1":"· บัตรประจำตัว (วันเกิด/สัญชาติ)","start.prep2":"· ใบรับรองอบรมความปลอดภัยขั้นพื้นฐาน","start.prep3":"· ผลตรวจวัดความดันโลหิต",
 "start.note":"ข้อมูลที่กรอกจะเปิดให้เฉพาะ<b>ทีมความปลอดภัยของไซต์งาน</b>ดู จะเก็บไว้ 3 ปีหลังงานเสร็จแล้วทำลาย",
 "field.company":'บริษัทคู่ค้า <span class="req">*</span>',"err.company":"กรุณากรอกชื่อบริษัท",
 "field.name":'ชื่อ-นามสกุล <span class="req">*</span>',"err.name":"กรุณากรอกชื่อ-นามสกุล",
@@ -2202,20 +2253,282 @@ th:{ "bigtext":"ขยายตัวอักษร",
 "note.ppe":"ยืนยันว่าได้รับอุปกรณ์ป้องกันข้างต้นใน<b>สภาพปกติ</b> จะแจ้งขอเปลี่ยนทันทีหากชำรุดหรือสูญหาย",
 "lead.8.h":"ตรวจสอบขั้นสุดท้าย","lead.8.p":"กรุณาตรวจสอบอีกครั้งก่อนบันทึก",
 "lead.9.h":"บันทึกเรียบร้อยแล้ว","lead.9.p":"กรุณาแจ้งเจ้าหน้าที่ความปลอดภัย การพิมพ์จะทำที่คอมพิวเตอร์สำนักงาน",
-"btn.newOne":"เริ่มกรอกให้คนถัดไป","btn.prev":"ก่อนหน้า","btn.next":"ถัดไป" }
+"btn.newOne":"เริ่มกรอกให้คนถัดไป","btn.prev":"ก่อนหน้า","btn.next":"ถัดไป" },
+/* 카자흐어 (키릴) — 존칭 сіз 기준 */
+kk:{
+"bigtext":"Әріпті үлкейту",
+"start.title":"Қауіпсіздік оқуына дейін<br>толтырыңыз",
+"start.sub":"Шамамен 5 минут кетеді. Толтырып болған соң «Сақтау» түймесін басыңыз.",
+"resume.title":"Аяқталмаған жазба бар",
+"resume.go":"Жалғастыру",
+"resume.new":"Басынан бастау",
+"resume.at":"{n}-қадамға дейін толтырылған",
+"already.title":"Сіз құжатты тапсырып қойдыңыз",
+"already.new":"Басқа адам үшін толтыру",
+"already.at":"Тапсырылды · Нысанда жауапты қызметкер тексереді",
+"already.again":"Басқа компания атынан қайта тапсыру (мазмұны сол күйінде)",
+"co.other":"Тізімде жоқ · Қолмен жазу",
+"co.list":"Тізімнен таңдау",
+"photo.cam":"📷 Түсіру",
+"photo.gallery":"🖼 Галерея",
+"photo.file":"📁 Файл",
+"addphoto.title":"Суретті кейін жүктеуге болады",
+"addphoto.desc":"Жеке куәлік пен оқу сертификатының суретін қазір түсіріп жүктесеңіз, нысанда бірден тексеріледі.",
+"finphoto.title":"Сурет әлі жоқ",
+"finphoto.desc":"Қазір қосып қойсаңыз, нысанда тексеру әлдеқайда тез өтеді. Кейін жүктесеңіз де болады.",
+"consent.blockTitle":"Нысанда жұмыс істеуге болмайды",
+"consent.blockWhich":" бойынша келісім бермедіңіз.",
+"consent.blockWhy":"Бұл мәліметтер Еңбек қауіпсіздігі және денсаулық сақтау туралы заңға сәйкес жұмысшылардың қауіпсіздігін қамтамасыз ету үшін міндетті түрде қажет. Келісім бермесеңіз, <b>нысанға кіруге және жұмыс істеуге болмайды</b>.",
+"consent.blockAsk":"Келісім бересіз бе? Сұрақтарыңыз болса, өз компанияңыздың жауапты қызметкеріне хабарласыңыз.",
+"consent.blockClose":"Жабу",
+"consent.blockFix":"«Келісемін» деп өзгерту",
+"field.checkupUrl":"Жалпы медициналық тексеру нәтижесін қарау сілтемесі <span class=\"hint\">міндетті емес</span>",
+"hint.checkupUrl":"Аурухана немесе тексеру мекемесі берген нәтижені қарау сілтемесін осында қойыңыз. Оны тек жауапты қызметкер көреді, басып шығарылатын бланкіге енбейді.",
+"err.checkupUrl":"Сілтеме http:// немесе https:// деп басталуы керек.",
+"field.preCheckupUrl":"Жұмысқа орналастыру алдындағы тексеру нәтижесін қарау сілтемесі <span class=\"hint\">міндетті емес</span>",
+"photo.sample":"Үлгіні көру",
+"step.0":"Бастау","step.1":"Жеке мәліметтер","step.2":"Оқу · Еңбек өтілі","step.3":"Денсаулық сауалнамасы","step.4":"Өмір салты","step.5":"Қан қысымын өлшеу","step.6":"Міндеттеме · Келісім","step.7":"Қорғаныш құралдарын алу","step.8":"Соңғы тексеру","step.9":"Аяқталды","start.bpNote":"Қан қысымын <b>нысанға келгенде жауапты қызметкер өлшейді</b>. Алдын ала өлшеудің қажеті жоқ.","ph.company":"Компания атауын дәл жазыңыз","ph.name":"Мысалы: Асқар Нұрланов","ph.address":"Кореядағы қазіргі мекенжайыңыз","ph.prevSite":"Болмаса, бос қалдырыңыз","ph.prevWork":"Мысалы: арматура байлау","opt.fit1":"Қалыпты A","opt.fit2":"Қалыпты B (шекаралық)","cd.purpose":"Жинау және пайдалану мақсаты","cd.required":"Міндетті деректер","cd.optional":"Қосымша деректер","cd.none":"Жоқ","cd.p1":"Жұмысшыларды басқару және біліктілігін тексеру, шұғыл байланыс тізімін жүргізу, оқудан өткенін тексеру, жеке орналасу деректері арқылы қауіпсіздікті бақылау","cd.r1":"Компания атауы, аты-жөні, жасы, суреті, жұмыс түрі, еңбек өтілі, мекенжайы, байланыс нөмірлері (өзінің · отбасының), өндірістік жарақат және жазатайым оқиға тарихы, бастапқы қауіпсіздік оқуынан өткені, біліктілікті растайтын құжаттар, нақты уақыттағы орналасқан жері","cd.p2":"Жұмысшыларды басқару, біліктілігін тексеру","cd.r2":"Тұрғынды тіркеу нөмірі немесе шетелдікті тіркеу нөмірі, жүргізуші куәлігінің нөмірі","cd.p3":"Науқас адамдардың жұмыс істеуіне тыйым салу немесе шектеу қою мәселелерін басқару","cd.r3":"Денсаулық туралы мәліметтер (қан тобы, созылмалы аурулар, бұрынғы аурулар, жасалған оталар, қабылдайтын дәрілер, дене белгілері, өмір салты), медициналық тексеру нәтижелері, түрлі сауалнамалар, денсаулық жөніндегі кеңестер тарихы, денсаулық бағдарламаларының материалдары, өткізу пунктінен кіру-шығу деректері (бет-әлпет · көздің нұрлы қабығы · қол тамырлары)","btn.confirm":"Тексеру","btn.save":"Сақтау","lab.id":"Жеке куәлік","lab.edu":"Сертификат","photo.done":"✓ Жүктелді","addphoto.uploading":"Сурет жүктелуде…","addphoto.ok":"Жүктелді. Нысанда жауапты қызметкер тексереді.","rv.title":"Қысқаша","rv.career":"еңбек өтілі {y} жыл {m} ай","rv.edu":"Бастапқы қауіпсіздік оқуы","rv.bp":"Қан қысымы","rv.disease":"Созылмалы ауру","rv.heat":"Ыстық өту жағдайы","rv.consent":"Келісім","send.ok.t":"✓ Серверге сақталды","send.ok.d":"Нысандағы жауапты қызметкер бірден көреді.","send.wait.t":"⏳ Жіберілгенінің расталуын күтуде","send.wait.d":"Байланыс әлсіз. Жазғандарыңыз телефонда сақтаулы, интернет қосылғанда <b style='display:inline'>автоматты түрде жіберіледі</b>. Осы телефонда осы бетті қайта ашсаңыз, күйін көре аласыз.","send.check":"Қазір тексеру","send.fail.t":"⚠ Сақтау қабылданбады","send.fail.d":"Осы экранды нысандағы жауапты қызметкерге көрсетіңіз.","send.retry":"Қайта сақтау","saving":"Сақталуда…","saving.slow":"Әлі жіберілуде… Байланысты тексеріңіз","save.fail":"Сақталмады.","save.keep":"Жазғандарыңыз осы телефонда сақталып тұр. Интернет бар жерде қайта басыңыз.",
+"trade.0":"Арматура жұмыстары","trade.1":"Қалып (опалубка) жұмыстары","trade.2":"Бетон құю","trade.3":"Болат конструкциялар","trade.4":"Құрылыс мінбелері (леса)","trade.5":"Сылақ · гидрооқшаулау","trade.6":"Кірпіш қалау","trade.7":"Плитка · тас жұмыстары","trade.8":"Сырлау","trade.9":"Электр жұмыстары","trade.10":"Механикалық жабдықтар","trade.11":"Өрт сөндіру жүйелері","trade.12":"Есік-терезе · шыны","trade.13":"Жер жұмыстары · қазу","trade.14":"Құрылыс техникасын жүргізу","trade.15":"Сигнал беруші","trade.16":"Бөлшектеу (бұзу)","trade.17":"Қосалқы жұмысшы","trade.18":"Басқа",
+"opt.th":"Тайланд","opt.kz":"Қазақстан",
+"start.prepTitle":"Қажетті құжаттар",
+"start.prep1":"· Жеке куәлік (туған күні мен азаматтығын тексеру үшін)",
+"start.prep2":"· Қауіпсіздік және еңбекті қорғау бойынша бастапқы оқу сертификаты",
+"start.prep3":"· Қан қысымын өлшеу нәтижесі",
+"start.note":"Толтырылған мәліметтерді <b>тек нысанның қауіпсіздік және денсаулық сақтау тобы</b> ғана көреді; олар құрылыс аяқталғаннан кейін 3 жыл сақталып, содан соң жойылады.",
+"field.company":"Мердігер компания <span class=\"req\">*</span>",
+"err.company":"Компанияңызды көрсетіңіз.",
+"field.name":"Аты-жөні <span class=\"req\">*</span>",
+"err.name":"Аты-жөніңізді жазыңыз.",
+"lead.1.h":"Жеке мәліметтер",
+"lead.1.p":"Жеке куәлікте жазылғандай толтырыңыз.",
+"field.birth":"Туған күні <span class=\"req\">*</span>",
+"hint.birth":"тіркеу нөмірінің алғашқы 6 цифры",
+"err.birth":"6 цифрмен жазыңыз.",
+"field.gender":"Жынысы <span class=\"req\">*</span>",
+"err.gender":"Жынысыңызды таңдаңыз.",
+"opt.m":"Ер",
+"opt.f":"Әйел",
+"field.nation":"Азаматтығы <span class=\"req\">*</span>",
+"err.nation":"Азаматтығыңызды таңдаңыз.",
+"opt.kr":"Корея Республикасы",
+"opt.cn":"Қытай",
+"opt.vn":"Вьетнам",
+"opt.etc":"Басқа",
+"field.nationEtc":"Азаматтығы",
+"field.visa":"Виза түрі",
+"field.blood":"Қан тобы",
+"card.contact":"Байланыс деректері",
+"field.phone":"Өз телефон нөміріңіз <span class=\"req\">*</span>",
+"err.phone":"Телефон нөміріңізді жазыңыз.",
+"field.guardian":"Шұғыл жағдайда хабарласатын нөмір <span class=\"req\">*</span>",
+"hint.guardian":"Отбасы мүшесі, бригадир сияқты хабарласуға болатын адамның нөмірі",
+"err.guardian":"Шұғыл байланыс нөмірін жазыңыз.",
+"field.address":"Мекенжайы <span class=\"req\">*</span>",
+"err.address":"Мекенжайыңызды жазыңыз.",
+"card.job":"Атқаратын жұмысы",
+"field.trade":"Жұмыс түрі <span class=\"req\">*</span>",
+"err.trade":"Жұмыс түрін таңдаңыз.",
+"opt.select":"Таңдаңыз",
+"field.career":"Осы жұмыс түріндегі еңбек өтілі <span class=\"req\">*</span>",
+"err.career":"Еңбек өтіліңізді жазыңыз.",
+"unit.year":"жыл",
+"unit.month":"ай",
+"unit.day":"күн",
+"field.tradeEtc":"Жұмыс түрін қолмен жазу",
+"card.idPhoto":"Жеке куәліктің суреті",
+"hint.idPhoto":"Жауапты қызметкердің тексеруі үшін қажет. Міндетті емес, бірақ жүктеп қойсаңыз, тексеру тезірек өтеді.",
+"card.eduPhoto":"Оқу сертификатының суреті",
+"hint.optional2":"міндетті емес",
+"photo.take":"Суретке түсіру · Таңдау",
+"lead.2.h":"Оқудан өту және<br>алдыңғы жұмыс орны",
+"lead.2.p":"Сертификатыңыз болса, соған қарап толтырыңыз.",
+"card.basicEdu":"Құрылыс саласындағы қауіпсіздік және еңбекті қорғау бойынша бастапқы оқу",
+"field.eduDone":"Оқудан өттіңіз бе? <span class=\"req\">*</span>",
+"opt.eduO":"Өттім",
+"opt.eduX":"Өткен жоқпын",
+"field.eduOrg":"Оқу орталығы",
+"field.eduDate":"Аяқтаған күні",
+"note.eduX":"Оқудан өтпеген адамдардың <b>нысанға кіруі шектеледі</b>. Қауіпсіздік жөніндегі менеджерге хабарлаңыз.",
+"err.eduDone":"Оқудан өткен-өтпегеніңізді таңдаңыз.",
+"card.prevSite":"Алдыңғы жұмыс орны",
+"field.prevSite":"Нысанның атауы",
+"field.prevWork":"Атқарған жұмысы",
+"field.prevDays":"Жұмыс істеген мерзімі",
+"field.heatPrev":"Бұрын ыстық өту белгілері болған жағдай бар ма? <span class=\"req\">*</span>",
+"hint.heatPrev":"бас айналу, құсу, есінен тану және т.б.",
+"opt.yes":"Бар",
+"opt.no":"Жоқ",
+"err.pick":"Таңдаңыз.",
+"card.interview":"Шетелдік жұмысшымен сұхбат",
+"field.interview":"Тілдесу мүмкін бе? <span class=\"req\">*</span>",
+"hint.interview":"жауапты қызметкер тексереді",
+"opt.yn1":"Мүмкін",
+"opt.yn0":"Мүмкін емес",
+"field.itvReason":"Себебі және қолданылған шара",
+"lead.3.h":"Денсаулық жөніндегі сауалнама",
+"lead.3.p":"Шынайы жауап берсеңіз ғана сізді қауіпсіз жұмысқа орналастыра аламыз.",
+"card.history":"Бұрынғы жағдайлар",
+"field.injury":"Өндірістік жарақат алған жағдай <span class=\"req\">*</span>",
+"field.when":"Уақыты",
+"field.part":"Дене мүшесі",
+"field.cause":"Себебі",
+"field.accident":"Жазатайым оқиға болған жағдай <span class=\"req\">*</span>",
+"hint.accident":"өндірістен тыс, мысалы жол-көлік оқиғасы",
+"field.surgery":"Ота жасалған жағдай <span class=\"req\">*</span>",
+"card.checkup":"Медициналық тексеру",
+"field.checkup":"Өткен медициналық тексерулеріңіз <span class=\"req\">*</span>",
+"hint.multi":"бірнешеуін таңдауға болады",
+"opt.chk1":"Жалпы",
+"opt.chk2":"Жұмысқа қабылдау",
+"opt.chk3":"Орналастыру алдында",
+"opt.chk4":"Арнайы",
+"opt.chk5":"Дәрігер қорытындысы",
+"err.checkup":"Кемінде біреуін таңдаңыз.",
+"field.fitGeneral":"Жалпы медициналық тексеру қорытындысы",
+"opt.fit3":"Жалпы ауруға күдік",
+"opt.fit4":"Гипертония · қант диабетіне күдік",
+"opt.fit5":"Ауруы бар",
+"field.fitPre":"Орналастыру алдындағы тексеру қорытындысы",
+"field.vascular":"Қан тамырларының жағдайын тексеру",
+"opt.v1":"Сау",
+"opt.v2":"Қалыпты",
+"opt.v3":"Назар аудару қажет",
+"opt.v4":"Ерекше бақылау қажет",
+"opt.v5":"Диагностика қажет",
+"card.disease":"Созылмалы аурулар",
+"field.hasDisease":"Қазір ауыратын ауруыңыз бар ма? <span class=\"req\">*</span>",
+"field.diseaseTags":"Аурудың атауы",
+"opt.d1":"Гипертония",
+"opt.d2":"Қант диабеті",
+"opt.d3":"Жүрек ауруы",
+"opt.d4":"Ми қан тамырлары",
+"opt.d5":"Бауыр ауруы",
+"opt.d6":"Бүйрек ауруы",
+"opt.d7":"Тыныс алу жолдары",
+"opt.d8":"Буын-бұлшықет",
+"field.drug":"Қабылдап жүрген дәрілеріңіз",
+"field.symptoms":"Мазалайтын дене мүшелері",
+"hint.symptoms":"ауыратын жерлердің бәрін таңдаңыз",
+"opt.s1":"Мойын",
+"opt.s2":"Бел",
+"opt.s3":"Қол",
+"opt.s4":"Білезік",
+"opt.s5":"Тізе",
+"opt.s6":"Тобық",
+"opt.s7":"Жамбас буыны",
+"opt.s8":"Жоқ",
+"lead.4.h":"Өмір салты",
+"lead.4.p":"Тек денсаулық жөнінде кеңес беру үшін пайдаланылады.",
+"card.smoke":"Темекі шегу",
+"opt.sm1":"Шекпеймін",
+"opt.sm2":"Бұрын шеккенмін",
+"opt.sm3":"Қазір шегемін",
+"unit.yearsSuffix":"жыл бойы",
+"unit.cigDay":"дана/күніне",
+"card.drink":"Ішімдік ішу",
+"field.drinkDays":"Аптасына неше күн ішесіз? <span class=\"req\">*</span>",
+"opt.day0":"0 күн",
+"opt.day1":"1 күн",
+"opt.day2":"2 күн",
+"opt.day3":"3 күн",
+"opt.day4":"4 күн",
+"opt.day5":"5 күн",
+"opt.day6":"6 күн",
+"opt.day7":"7 күн",
+"field.drinkGlass":"Ішкен күні әдетте неше стақан ішесіз?",
+"unit.glass":"стақан",
+"lead.5.h":"Қан қысымын өлшеу",
+"lead.5.p":"Аппарат экранындағы сандарды сол күйінде жазыңыз.",
+"card.bp1":"1-өлшеу",
+"field.sys":"Систолалық (жоғарғы)",
+"field.dia":"Диастолалық (төменгі)",
+"field.pulse":"Тамыр соғысы",
+"hint.optional":"міндетті емес",
+"unit.bpm":"рет/мин",
+"err.bp":"Қан қысымын жазыңыз.",
+"card.bp2":"2-өлшеу",
+"card.bp2b":"· 5 минут тынығып алғаннан кейін",
+"card.bpBy":"Өлшеуді растау",
+"field.bpBy":"Кім өлшеді? <span class=\"req\">*</span>",
+"opt.bpBy1":"Өзім өлшедім",
+"opt.bpBy2":"Денсаулық менеджері өлшеді",
+"card.bpPhoto":"Қан қысымы нәтижесінің суреті",
+"hint.bpPhoto":"Аппарат экранын немесе қағаздағы нәтижені суретке түсіріп қойсаңыз, тексеру тезірек өтеді. Міндетті емес.",
+"lead.6.h":"Міндеттеме және келісім",
+"lead.6.p":"Соңына дейін оқып шығып, қол қойыңыз.",
+"note.legalKo":"Төмендегі міндеттеме мен келісім мәтінінің заңды күші корей тіліндегі түпнұсқаға негізделеді.",
+"card.pledge":"Қауіпсіздік ережелерін сақтау міндеттемесі",
+"pledge.scroll":"Төменге дейін айналдырып, барлығын оқыңыз",
+"pledge.agree":"17 тармақтың барлығын оқып, сақтауға міндеттенемін",
+"err.pledge":"Міндеттемеге келісім беріңіз.",
+"card.consent":"Деректерді жинауға және пайдалануға келісім (3 түрі)",
+"consent.period":"Сақтау және пайдалану мерзімі — <b>нысан құрылысы аяқталғаннан кейін 3 жыл</b>. Сіздің бас тартуға құқығыңыз бар, алайда бас тартқан жағдайда жеке басыңыз бен денсаулық жағдайыңызды тексеру мүмкін болмағандықтан, жұмысқа қабылдау мен соған байланысты мәселелерде қолайсыздық туындауы мүмкін.",
+"consent.personal":"Жеке деректер",
+"consent.unique":"Жеке сәйкестендіру деректері",
+"consent.sensitive":"Денсаулыққа қатысты деректер",
+"opt.agree":"Келісемін",
+"opt.disagree":"Келіспеймін",
+"err.consent":"3 тармақтың әрқайсысын таңдаңыз.",
+"card.signPledge":"Міндеттеме берушінің қолы",
+"sign.pledgeHelp":"Бұл қол тек жоғарыдағы міндеттемеге ғана қолданылады. Қорғаныш құралдарын алғаныңыз туралы қол келесі бетте бөлек қойылады.",
+"sign.here":"Осы жерге қол қойыңыз",
+"sign.tip":"Саусақпен, стилуспен немесе тінтуірмен қоюға болады",
+"sign.clear":"Өшіріп, қайта қою",
+"err.sign":"Қол қойыңыз.",
+"lead.7.h":"Қорғаныш құралдарын<br>беру және алу",
+"lead.7.p":"Алған әрбір қорғаныш құралының санын тексеріп, қол қойыңыз.",
+"ppe.helmet":"Қорғаныш каскасы",
+"ppe.helmetSub":"иек бауымен",
+"ppe.shoes":"Қорғаныш аяқ киімі",
+"ppe.shoesSub":"аяқтың үсті мен тобықты қорғайды",
+"ppe.belt":"Сақтандыру белдігі",
+"ppe.beltSub":"белдік және сақтандыру арқаны",
+"ppe.etc":"Басқа",
+"ppe.etcSub":"балтыр қорғағыш, қорғаныш көзілдірігі және т.б.",
+"ppe.signReq":"Алғаны туралы қол *",
+"field.etcName":"Басқа заттың атауы",
+"note.ppe":"Жоғарыдағы қорғаныш құралдарын <b>жарамды күйде алғанымды</b> растаймын; бүлінген немесе жоғалған жағдайда дереу ауыстыруды сұраймын.",
+"lead.8.h":"Соңғы тексеру",
+"lead.8.p":"Сақтамас бұрын тағы бір рет тексеріп шығыңыз.",
+"lead.9.h":"Сақталды",
+"lead.9.p":"Қауіпсіздік жөніндегі менеджерге хабарлаңыз. Басып шығару кеңседегі компьютерден жасалады.",
+"btn.newOne":"Басқа адам үшін толтыруды бастау",
+"btn.prev":"Артқа",
+"btn.next":"Келесі"
+}
 };
 let LANG = "ko";
+/* 저장은 한국어 값으로 하되(양식에 찍히므로), 화면에 보여 줄 때만 선택한 언어로 바꾼다 */
+function rvVal(v){
+  const m = { "있음":"opt.yes","있다":"opt.yes","유":"opt.yes","없음":"opt.no","없다":"opt.no","무":"opt.no","동의함":"opt.agree","동의안함":"opt.disagree" };
+  return v ? esc(m[v] ? tr(m[v], v) : v) : "-";
+}
+function tradeLabel(v){ const o = Array.from(document.querySelectorAll("#trade option")).find(x => x.value === v); return o ? o.textContent : (v || ""); }
+/* 선택한 언어의 문구. 없으면 한국어, 그것도 없으면 기본값 */
+function tr(k, d){ return (I18N[LANG] && I18N[LANG][k]) || I18N.ko[k] || d || ""; }
+function stepName(n){ return tr("step." + n, STEP_NAME[n]); }
+function nextLabel(){ return step === 7 ? tr("btn.confirm","확인하기") : (step === 8 ? tr("btn.save","저장") : tr("btn.next","다음")); }
 function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const k = el.dataset.i18n, d = (I18N[LANG] && I18N[LANG][k]) || I18N.ko[k];
     if(d != null) el.innerHTML = d;
   });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { const d = tr(el.dataset.i18nPh); if(d) el.placeholder = d; });
   document.documentElement.lang = LANG;
+  try{
+    if(!document.body.classList.contains("admmode") && typeof step !== "undefined"){
+      $("#hTitle").textContent = stepName(step);
+      if(step < 9) $("#btnNext").textContent = nextLabel();
+      if(step === 8 && typeof renderFinPhoto === "function") renderFinPhoto();
+    }
+    if(typeof renderCoPick === "function") renderCoPick();
+  }catch(e){}
   const sums = {
     ko:"",
     vi:"Tóm tắt: đồng ý đội đồ bảo hộ, báo cáo rủi ro, quyền dừng công việc nguy hiểm, tuân thủ quy tắc an toàn, và cho phép thu thập thông tin cá nhân. (Xem đầy đủ ở bản tiếng Hàn phía trên)",
     zh:"摘要：同意佩戴防护用品、报告危险因素、行使停工权、遵守安全规定及个人信息收集。（完整条款请参见上方韩文原文）",
-    th:"สรุป: ยินยอมสวมอุปกรณ์ป้องกัน แจ้งความเสี่ยง ใช้สิทธิหยุดงานเมื่อไม่ปลอดภัย ปฏิบัติตามกฎความปลอดภัย และยินยอมให้เก็บข้อมูลส่วนบุคคล (ข้อความฉบับเต็มดูจากต้นฉบับภาษาเกาหลีด้านบน)"
+    th:"สรุป: ยินยอมสวมอุปกรณ์ป้องกัน แจ้งความเสี่ยง ใช้สิทธิหยุดงานเมื่อไม่ปลอดภัย ปฏิบัติตามกฎความปลอดภัย และยินยอมให้เก็บข้อมูลส่วนบุคคล (ข้อความฉบับเต็มดูจากต้นฉบับภาษาเกาหลีด้านบน)",
+    kk:"Қысқаша мазмұны: қорғаныш құралдарын кию, қауіпті жағдайлар туралы хабарлау, қауіпті жұмысты тоқтату құқығы, қауіпсіздік ережелерін сақтау және жеке деректерді жинауға келісім беру. (Толық мәтінді жоғарыдағы корей тіліндегі түпнұсқадан қараңыз)"
   };
   const ps = document.getElementById("pledgeSummary");
   if(ps) ps.textContent = sums[LANG] || "";
@@ -2541,7 +2854,7 @@ function paint(){
   const fi = flowIdx(step);
   $$("#prog i").forEach((el,i)=>{ el.className = i===fi ? "on" : (i<fi ? "done" : ""); });
   $("#hStep").textContent = (fi+1)+" / "+FLOW.length;
-  $("#hTitle").textContent = STEP_NAME[step];
+  $("#hTitle").textContent = stepName(step);
   $$(".step").forEach(s => s.classList.toggle("on", +s.dataset.step === step));
   $("#adm").classList.remove("on");
   $("#sheetWrap").classList.remove("on");
@@ -2552,7 +2865,7 @@ function paint(){
   $("#btnAdmClose").classList.add("hidden");
   $("#btnPrev").classList.toggle("hidden", step===0 || step===9);
   $("#btnNext").classList.toggle("hidden", step===9);
-  $("#btnNext").textContent = step===7 ? "확인하기" : (step===8 ? "저장" : (I18N[LANG]["btn.next"]||"다음"));
+  $("#btnNext").textContent = nextLabel();
   $("#btnNext").classList.toggle("danger", step===8);
   if(step===6) PADS.padSign.fit();
   if(step===7) syncPpeSigns();
@@ -2860,7 +3173,8 @@ function validate(){
     const all = pick.cPersonal && pick.cUnique && pick.cSensitive;
     ce.classList.toggle("on", !all); if(!all){ first = first||ce; ok=false; }
     // 하나라도 "동의안함"이면 현장 출입이 안 된다. 다 쓰고 나서 알면 헛걸음이므로 여기서 알린다.
-    const no = [["cPersonal","개인정보"],["cUnique","고유식별정보"],["cSensitive","민감정보"]]
+    const L = I18N[LANG] || I18N.ko;
+    const no = [["cPersonal", L["consent.personal"] || "개인정보"],["cUnique", L["consent.unique"] || "고유식별정보"],["cSensitive", L["consent.sensitive"] || "민감정보"]]
       .filter(([k]) => pick[k] === "동의안함").map(([,lab]) => lab);
     if(all && no.length){
       showConsentBlock(no);
@@ -2966,7 +3280,7 @@ function buildRecord(){
   // 관리번호 뒷자리는 "그날의 몇 번째"가 되도록 오늘 것만 센다
   // (예전에는 전체 건수를 세서, 이튿날 첫 사람이 011번이 되곤 했다)
   const seq = submissions.filter(r => recDate(r) === today).length + 1;
-  const code = "HD4-"+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,"0")
+  const code = SITE.codePrefix+"-"+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,"0")
     +String(now.getDate()).padStart(2,"0")+"-"+String(seq).padStart(3,"0");
   const nation = pick.nation==="기타" ? (val("nationEtc")||"기타") : (pick.nation||"");
   const dz = (multi.diseaseTags||[]).slice(); if(val("diseaseEtc")) dz.push(val("diseaseEtc"));
@@ -3093,12 +3407,12 @@ function renderReview(){
   if(w.length) fw.innerHTML = "<b>확인이 필요합니다</b><br>· " + w.map(esc).join("<br>· ");
   const bpTxt = r.bp.sys1 ? (r.bp.sys2||r.bp.sys1)+"/"+(r.bp.dia2||r.bp.dia1)+" mmHg ("+(r.bp.level||"-")+")" : "-";
   $("#reviewCard").innerHTML =
-    '<h3>요약</h3>'+
+    '<h3>'+tr("rv.title","요약")+'</h3>'+
     '<div style="font-size:.94rem;line-height:2.1">'+
-    '<b>'+esc(r.name)+'</b> · '+esc(r.company)+' · '+esc(r.trade)+' (경력 '+r.careerY+'년 '+r.careerM+'개월)<br>'+
-    '기초안전교육: '+(r.basicEdu==="O"?"이수":"미이수")+' · 혈압: '+bpTxt+'<br>'+
-    '지병: '+(r.hasDisease||"-")+' · 온열질환 경험: '+(r.heatPrev||"-")+'<br>'+
-    '동의: 개인정보 '+(r.consentPersonal||"-")+' · 고유식별 '+(r.consentUnique||"-")+' · 민감정보 '+(r.consentSensitive||"-")+
+    '<b>'+esc(r.name)+'</b> · '+esc(r.company)+' · '+esc(tradeLabel(r.trade))+' ('+tr("rv.career","경력 {y}년 {m}개월").replace("{y}", r.careerY||0).replace("{m}", r.careerM||0)+')<br>'+
+    tr("rv.edu","기초안전교육")+': '+(r.basicEdu==="O"?tr("opt.eduO","이수"):tr("opt.eduX","미이수"))+(r.bp.sys1 ? ' · '+tr("rv.bp","혈압")+': '+bpTxt : '')+'<br>'+
+    tr("rv.disease","지병")+': '+rvVal(r.hasDisease)+' · '+tr("rv.heat","온열질환 경험")+': '+rvVal(r.heatPrev)+'<br>'+
+    tr("rv.consent","동의")+': '+tr("consent.personal","개인정보")+' '+rvVal(r.consentPersonal)+' · '+tr("consent.unique","고유식별")+' '+rvVal(r.consentUnique)+' · '+tr("consent.sensitive","민감정보")+' '+rvVal(r.consentSensitive)+
     '</div>';
 }
 
@@ -3107,14 +3421,14 @@ $("#btnNext").addEventListener("click", async () => {
   if(!validate()) return;
   if(step===8){
     const btn = $("#btnNext");
-    btn.disabled = true; const oldTxt = btn.textContent; btn.textContent = "저장 중…";
+    btn.disabled = true; const oldTxt = btn.textContent; btn.textContent = tr("saving","저장 중…");
     try{ saveDraftNow(); }catch(e){}       // 전송 중 앱이 꺼져도 적은 내용은 남는다
-    const slow = setTimeout(() => { btn.textContent = "아직 전송 중… 신호를 확인해 주세요"; }, 7000);
+    const slow = setTimeout(() => { btn.textContent = tr("saving.slow","아직 전송 중… 신호를 확인해 주세요"); }, 7000);
     current = buildRecord();
     // 관리번호 뒷자리는 서버에서 받아 온다 (기기끼리 번호가 겹치지 않게)
     const seq = await Store.nextSeq(current.dateKey, null);
     if(seq){
-      current.code = "HD4-" + current.dateKey.replace(/-/g,"").slice(2)
+      current.code = SITE.codePrefix + "-" + current.dateKey.replace(/-/g,"").slice(2)
         + "-" + String(seq).padStart(3,"0");
     }
     submissions.push(current);
@@ -3134,7 +3448,7 @@ $("#btnNext").addEventListener("click", async () => {
     }
     if(!res || !res.ok){
       submissions.pop();   // 저장 실패 시 목록에서 되돌린다
-      alert("저장하지 못했습니다.\n\n"
+      alert(tr("save.fail","저장하지 못했습니다.") + (LANG !== "ko" ? "\n" + tr("save.keep","") : "") + "\n\n"
         + ((res && res.message) ? res.message : "알 수 없는 오류")
         + "\n\n사진을 지우거나 줄인 뒤 다시 시도해 주세요. 계속 안 되면 안전관리자에게 알려 주세요.");
       return;
@@ -3161,18 +3475,17 @@ function showSendState(state, uid, why){
   el.className = "sendState " + (state === "ok" ? "ok" : state === "fail" ? "bad" : "wait");
   el.classList.remove("hidden");
   if(state === "ok"){
-    el.innerHTML = "<b>✓ 서버에 저장되었습니다</b>현장 담당자 화면에 바로 보입니다.";
+    el.innerHTML = "<b>" + tr("send.ok.t","✓ 서버에 저장되었습니다") + "</b>" + tr("send.ok.d","현장 담당자 화면에 바로 보입니다.");
   } else if(state === "fail"){
     // "이미 제출" 상자 안이면 제목도 맞춘다 — 완료가 아니다
     const t = document.querySelector('#alreadyBox b[data-i18n="already.title"]'); if(t) t.textContent = "저장이 완료되지 않았습니다";
     const info = $("#alreadyInfo"); if(info) info.textContent = info.textContent.split("\n")[0];
-    el.innerHTML = "<b>⚠ 저장이 거부되었습니다</b>" + esc(why || "") + "<br>현장 담당자에게 이 화면을 보여 주세요."
-      + '<button class="btn" type="button" id="sendRetry">다시 저장하기</button>';
+    el.innerHTML = "<b>" + tr("send.fail.t","⚠ 저장이 거부되었습니다") + "</b>" + esc(why || "") + "<br>" + tr("send.fail.d","현장 담당자에게 이 화면을 보여 주세요.")
+      + '<button class="btn" type="button" id="sendRetry">' + tr("send.retry","다시 저장하기") + '</button>';
     const b = $("#sendRetry"); if(b) b.addEventListener("click", () => { $("#alreadyAgain") && $("#alreadyAgain").click(); });
   } else {
-    el.innerHTML = "<b>⏳ 전송 확인을 기다리는 중</b>신호가 약합니다. 적어 주신 내용은 폰에 보관되어 있고, "
-      + "인터넷이 연결되면 <b style='display:inline'>자동으로 전송</b>됩니다. 이 폰에서 이 페이지를 다시 열면 상태를 확인할 수 있습니다."
-      + '<button class="btn" type="button" id="sendCheck">지금 확인하기</button>';
+    el.innerHTML = "<b>" + tr("send.wait.t","⏳ 전송 확인을 기다리는 중") + "</b>" + tr("send.wait.d","")
+      + '<button class="btn" type="button" id="sendCheck">' + tr("send.check","지금 확인하기") + '</button>';
     const b = $("#sendCheck"); if(b) b.addEventListener("click", () => checkSendState(uid, true));
     // 화면을 열어 둔 동안은 알아서 확인한다
     let n = 0; const t = setInterval(async () => { n++; const st = await checkSendState(uid, false); if(st !== "queued" || n > 30) clearInterval(t); }, 4000);
@@ -3325,7 +3638,7 @@ function fillDefault(r){
   [["B50","helmet","sigHelmet"],["D50","shoes","sigShoes"],["G50","belt","sigBelt"],["I50","etc","sigEtc"]].forEach(([ref,qk,sk]) => {
     setCell(ref,"서명"); putImg(ref, (p[qk]||0) > 0 ? p[sk] : "", "bt");
   });
-  setHTML("A52", '<img class="logo" src="'+(activeSheetTemplate().logo||"")+'">&nbsp;&nbsp;아이파크무등산스카이포레  현장소장 귀하');
+  setHTML("A52", '<img class="logo" src="'+(activeSheetTemplate().logo||"")+'">&nbsp;&nbsp;'+esc(SITE.name)+'  현장소장 귀하');
   const FIT_REFS = ("B3 F3 I3 F4 I4 B5 I5 B6 F6 I6 G7 I7 D8 G8 B9 D9 F9 H9 B11 G11 B12 G12 "
     + "C13 C14 G14 B15 B16 C16 D16 F16 G16 H16 I16 C17 C18 C19 A44 D44 G44 A47 G47 H49").split(" ");
   FIT_REFS.forEach(fitText);
@@ -3818,7 +4131,7 @@ function renderCoChips(){
   }));
   box.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
     const c = lookupCo(b.dataset.copy); if(!c) return;
-    const msg = "[아이파크무등산스카이포레 · 협력사 담당자 계정 안내]\n"
+    const msg = "[" + SITE.name + " · 협력사 담당자 계정 안내]\n"
       + "아래 주소에서 [관리자] → '협력사 담당자 계정 만들기' 로 가입해 주세요.\n\n"
       + "· 회사명: " + c.name + "\n"
       + "· 고유번호: " + (c.code || "(원청에 문의)") + "\n\n"
@@ -3961,7 +4274,7 @@ $("#btnDelLog").addEventListener("click", async () => {
 /* ── 근로자 안내문 복사 ── */
 async function copyWorkerLink(){
   const url = location.origin + location.pathname;
-  const msg = "[아이파크무등산스카이포레 신규채용 서류]\n"
+  const msg = "[" + SITE.name + " 신규채용 서류]\n"
     + "현장 투입 전에 아래 링크에서 미리 작성해 주세요. 약 5분 걸립니다.\n"
     + "· 신분증, 기초안전보건교육 이수증을 준비해 주세요\n"
     + "· 혈압은 현장에 오시면 측정합니다\n"
@@ -4659,15 +4972,15 @@ let AUTH = { on:false, user:null, profile:null };   // profile = {role, company,
 
 /* Firebase 는 이메일 형식만 받는다. 현장에서는 hdcipark01 같은 아이디를 쓰므로
    @ 가 없으면 내부에서만 도메인을 붙여 준다. 화면에는 아이디 그대로 보인다. */
-const ID_DOMAIN = "hdc-ipark-hd4.site";
+
 function toLoginEmail(v){
   const t = String(v || "").trim();
   if(!t) return "";
-  return t.includes("@") ? t : (t.toLowerCase() + "@" + ID_DOMAIN);
+  return t.includes("@") ? t : (t.toLowerCase() + "@" + SITE.idDomain);
 }
 function fromLoginEmail(v){
   const t = String(v || "");
-  return t.endsWith("@" + ID_DOMAIN) ? t.slice(0, -(ID_DOMAIN.length + 1)) : t;
+  return t.endsWith("@" + SITE.idDomain) ? t.slice(0, -(SITE.idDomain.length + 1)) : t;
 }
 let __fbAuth = null;
 
@@ -5251,6 +5564,7 @@ async function diagnoseConnection(){
     alert("연결 진단\n\n" + lines.join("\n"));
     return;
   }
+  ok("현장 = " + SITE.name + " · 관리번호 접두 " + SITE.codePrefix);
   ok("projectId = " + (FIREBASE_CONFIG.projectId || "(없음)"));
 
   lines.push("", "④ Firebase 프로그램 불러오기");
@@ -5777,7 +6091,7 @@ $("#rosterCopyMissing").addEventListener("click", async () => {
   const list = ROSTER.filter(x => coKeyOf(x.company) === coKeyOf(rosterCoSel) && !rosterMatch(x));
   const names = list.map(x => x.name).join(", ");
   const url = location.origin + location.pathname;
-  const msg = "[" + "아이파크무등산스카이포레" + " 신규채용 서류 · 미제출 안내]\n"
+  const msg = "[" + SITE.name + " 신규채용 서류 · 미제출 안내]\n"
     + "아래 분들은 아직 서류가 제출되지 않았습니다. 현장 투입 전에 꼭 작성해 주세요. (약 5분)\n"
     + "· " + names + "\n\n"
     + "· 신분증, 기초안전보건교육 이수증을 준비해 주세요\n"
@@ -6052,7 +6366,7 @@ $("#expJson").addEventListener("click", async () => {
     }
     setBusy(false);
   }
-  dl("신규채용자_백업_"+stamp()+".json", JSON.stringify({site:"아이파크무등산스카이포레",exportedAt:new Date().toISOString(),records:submissions},null,1), "application/json");
+  dl("신규채용자_백업_"+stamp()+".json", JSON.stringify({site:SITE.name,exportedAt:new Date().toISOString(),records:submissions},null,1), "application/json");
 });
 $("#wipe").addEventListener("click", async () => {
   if(!confirm("제출된 모든 자료를 삭제합니다. 내보내기를 먼저 하셨나요?")) return;
@@ -6371,17 +6685,17 @@ $("#consentFix").addEventListener("click", () => {
 function renderFinPhoto(){
   const card = $("#finPhotoCard"), row = $("#finPhotoRow");
   const miss = [
-    { key:"id",  lab:"신분증",  prefix:"idPhoto" },
-    { key:"edu", lab:"이수증",  prefix:"eduPhoto" },
+    { key:"id",  lab:tr("lab.id","신분증"),  prefix:"idPhoto" },
+    { key:"edu", lab:tr("lab.edu","이수증"),  prefix:"eduPhoto" },
   ].filter(x => !PHOTO[x.key]);
   card.classList.toggle("hidden", !miss.length);
   if(!miss.length) return;
   row.innerHTML = miss.map(x =>
     '<div class="addPhotoOne" data-p="'+x.prefix+'"><span class="lab">'+x.lab+'</span>'
     + '<span class="photoBtns">'
-    + '<button type="button" class="photoBtn" data-go="'+x.prefix+'Cam">📷 찍기</button>'
-    + '<button type="button" class="photoBtn" data-go="'+x.prefix+'Pick">🖼 사진첩</button>'
-    + '<button type="button" class="photoBtn" data-go="'+x.prefix+'File">📁 파일</button>'
+    + '<button type="button" class="photoBtn" data-go="'+x.prefix+'Cam">'+tr("photo.cam","📷 찍기")+'</button>'
+    + '<button type="button" class="photoBtn" data-go="'+x.prefix+'Pick">'+tr("photo.gallery","🖼 사진첩")+'</button>'
+    + '<button type="button" class="photoBtn" data-go="'+x.prefix+'File">'+tr("photo.file","📁 파일")+'</button>'
     + '</span></div>').join("");
   row.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => {
     const el = document.getElementById(b.dataset.go); if(el) el.click();
@@ -6405,20 +6719,20 @@ function renderAddPhoto(){
   box.classList.remove("hidden");
   const got = mine.photos || {};
   row.innerHTML = ADD_SLOTS.map(s =>
-    '<div class="addPhotoOne" data-key="'+s.key+'"><span class="lab">'+s.lab+'</span>'
+    '<div class="addPhotoOne" data-key="'+s.key+'"><span class="lab">'+tr(s.key === "idPhoto" ? "lab.id" : "lab.edu", s.lab)+'</span>'
     + (got[s.key]
-        ? '<span class="done">✓ 올렸습니다</span>'
+        ? '<span class="done">'+tr("photo.done","✓ 올렸습니다")+'</span>'
         : '<span class="photoBtns">'
           + '<input type="file" accept="image/*" capture="environment" id="ap_'+s.key+'_cam" class="hidden">'
           + '<input type="file" accept="image/*" id="ap_'+s.key+'_pick" class="hidden">'
-          + '<label for="ap_'+s.key+'_cam" class="photoBtn">📷 찍기</label>'
-          + '<label for="ap_'+s.key+'_pick" class="photoBtn">🖼 사진첩</label></span>')
+          + '<label for="ap_'+s.key+'_cam" class="photoBtn">'+tr("photo.cam","📷 찍기")+'</label>'
+          + '<label for="ap_'+s.key+'_pick" class="photoBtn">'+tr("photo.gallery","🖼 사진첩")+'</label></span>')
     + '</div>').join("");
   row.querySelectorAll("input[type=file]").forEach(inp => inp.addEventListener("change", async () => {
     const f = inp.files[0]; if(!f) return;
     const key = inp.closest(".addPhotoOne").dataset.key;
     const st = $("#addPhotoState");
-    st.textContent = "사진을 올리는 중…";
+    st.textContent = tr("addphoto.uploading","사진을 올리는 중…");
     try{
       const data = await compressImage(f, 1000, 190000);
       const db = await loadFirebase();
@@ -6426,7 +6740,7 @@ function renderAddPhoto(){
         { [key]: data, company: String(mine.company || ""), updatedAt: Date.now() }, { merge:true }), 25000, "서버 응답 시간 초과");
       mine.photos = Object.assign({}, mine.photos, { [key]: true });
       localStorage.setItem(MINE_KEY, JSON.stringify(mine));
-      st.textContent = "올렸습니다. 현장에서 담당자가 확인합니다.";
+      st.textContent = tr("addphoto.ok","올렸습니다. 현장에서 담당자가 확인합니다.");
       renderAddPhoto();
     }catch(e){
       const m = String((e&&e.code)||"") + " " + String((e&&e.message)||"");
@@ -6553,6 +6867,8 @@ async function loadCompanyList(){
 }
 
 (async () => {
+  await loadSiteConfig();      // 현장별 설정 (없으면 기본값)
+  applySiteName();
   // 시작할 때는 양식 설정만 읽는다. 제출 기록은 건드리지 않는다.
   const savedTpl = await Store.load("template", null);
   if(savedTpl && savedTpl.colgroup){ ACTIVE_TEMPLATE = savedTpl; FM = savedTpl.fieldMap || DEFAULT_FIELD_MAP; }
